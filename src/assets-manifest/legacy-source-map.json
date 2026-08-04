@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "basePath": "/ztovalue",
+  "source": "github-pages-repo/docs",
+  "strategy": "Structured static source that reuses verified legacy pages, CSS, JS, and public assets while publishing clean dist output.",
+  "pages": {
+    "source": "src/pages",
+    "count": 13
+  },
+  "styles": {
+    "source": "src/styles/legacy/template.css",
+    "output": "dist/assets/styles/template.css"
+  },
+  "scripts": {
+    "source": "src/scripts/legacy",
+    "output": "dist/assets/scripts",
+    "count": 23
+  },
+  "assets": {
+    "upload": "public/assets/upload",
+    "templateFonts": "public/assets/template/fonts",
+    "templateImages": "public/assets/template/images",
+    "heroFallback": "public/assets/hero/fixed-ball-valve-mobile-fallback.png",
+    "optionalModel": "public/assets/models/fixed-ball-valve.glb"
+  },
+  "excluded": [
+    ".scratch",
+    "docs/engineering",
+    "docs/assets/ztovalve/hero/homepage verification screenshots",
+    "docs/assets/ztovalve/hero/v3-* experiment bundles",
+    "node_modules",
+    "dist"
+  ]
+}
