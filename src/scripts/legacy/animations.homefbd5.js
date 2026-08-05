@@ -1,7 +1,7 @@
 'use strict';
 
-var ROKE_HERO_TITLE_WIDTH = 817;
-var ROKE_HERO_TITLE_HEIGHT = 204;
+var HERO_TITLE_REFERENCE_WIDTH = 817;
+var HERO_TITLE_REFERENCE_HEIGHT = 204;
 var heroMotionMediaQuery = window.matchMedia
   ? window.matchMedia('(prefers-reduced-motion: reduce)')
   : { matches: false };
@@ -33,12 +33,12 @@ function measureHeroLayout() {
     heroTitleInnerWidth = heroElementsRect.width;
   }
 
-  var syntheticTitleHeight = heroTitleInnerWidth * ROKE_HERO_TITLE_HEIGHT / ROKE_HERO_TITLE_WIDTH;
+  var syntheticTitleHeight = heroTitleInnerWidth * HERO_TITLE_REFERENCE_HEIGHT / HERO_TITLE_REFERENCE_WIDTH;
   var heroElementsHeight = Math.round(heroElementsRect.height);
-  var rokeStartHeight = syntheticTitleHeight / 4 || 56;
+  var referenceStartHeight = syntheticTitleHeight / 4 || 56;
   var transparentAssetStartFloor = heroElementsHeight * 0.34;
   var startHeightMax = Math.max(56, heroElementsHeight * 0.35);
-  var startHeight = Math.round(clampHeroHeight(Math.max(rokeStartHeight, transparentAssetStartFloor), 56, startHeightMax));
+  var startHeight = Math.round(clampHeroHeight(Math.max(referenceStartHeight, transparentAssetStartFloor), 56, startHeightMax));
 
   return {
     heroElementsHeight: heroElementsHeight,

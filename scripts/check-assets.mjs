@@ -50,11 +50,13 @@ for (let frame = 1; frame <= 240; frame += 1) {
 }
 
 requireFile('public/assets/hero/fixed-ball-valve-mobile-fallback.png');
+requireFile('public/assets/template/images/ztovalve-benefits-product.png');
 requireFile('public/assets/upload/iblock/7b2/1lomd3e7eftm83ocnj3iyqy2978cz7to.glb');
 requireFile('public/assets/upload/iblock/4da/0q73zvtq6ngmvx87pgsco61m30gd9q2r.glb');
 requireFile('src/styles/legacy/template.css');
 requireFile('src/scripts/legacy/animations.homefbd5.js');
 requireFile('src/scripts/legacy/script81c6.js');
+requireFile('src/assets-manifest/delivery-assets.json');
 requireFile('src/pages/index.html');
 requireFile('src/pages/catalog/index.html');
 

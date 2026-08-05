@@ -1127,6 +1127,27 @@ h1, h2, h3,
   max-width: calc(var(--fs-16) * 12.375);
 }
 
+.zt-logo {
+  color: #3c4348;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.zt-logo-main {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.zt-logo-sub {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  margin-top: 4px;
+}
+
 .header.scrolled .header-logo img {
   max-width: calc(var(--fs-16) * 9.375);
 }
@@ -1468,8 +1489,6 @@ h1, h2, h3,
   background-color: var(--brand-red);
 }
 
-/* background-image: url('/ztovalue/assets/template/images/roke-item.png'); */
-/* background-image: url('/ztovalue/assets/template/images/roke-item.avif'); */
 .section-benefits-image-wrapper {
   aspect-ratio: 424 / 1067;
   position: relative;
@@ -1478,7 +1497,7 @@ h1, h2, h3,
   background-repeat: no-repeat;
   background-position: top 0px center;
   background-color: #FFFFFF;
-  background-image: url('/ztovalue/assets/template/images/roke-item-new.avif');
+  background-image: url('/ztovalue/assets/template/images/ztovalve-benefits-product.png');
   background-size: cover;
   pointer-events: none;
 }
@@ -1925,17 +1944,6 @@ h1, h2, h3,
 }
 */
 
-
-/* background-image: url('/ztovalue/assets/template/images/item.png'); */
-/* background-position: bottom -200px center; */
-
-/* will-change: background-position;
-aspect-ratio: 1440 / 642;
-background-repeat: no-repeat;
-background-image: url('/ztovalue/assets/template/images/item.webp');
-background-size: contain;
-background-position-y: calc(var(--fs-16) * 6.25);
-background-position-x: center; */
 .section-promo-wrapper {
   background-color: #FCFCFC;
 }
@@ -1992,6 +2000,30 @@ background-position-x: center; */
 .prefooter-logo-svg {
   width: calc(var(--fs-16) * 16);
   height: calc(var(--fs-16) * 4);
+}
+
+.zt-prefooter-logo {
+  align-items: center;
+  color: #3c4348;
+  display: inline-flex;
+  flex-direction: column;
+  font-size: 44px;
+  font-weight: 700;
+  height: auto;
+  justify-content: center;
+  letter-spacing: 0;
+  line-height: 1;
+  min-height: calc(var(--fs-16) * 4);
+  min-width: calc(var(--fs-16) * 16);
+  width: auto;
+}
+
+.zt-prefooter-logo span {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  margin-top: 8px;
 }
 
 .footer {

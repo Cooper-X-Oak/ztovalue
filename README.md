@@ -11,7 +11,7 @@ src/
   pages/              Source HTML pages
   styles/legacy/      Reused production CSS, flattened from the old cache path
   scripts/legacy/     Reused production JavaScript modules
-  assets-manifest/    Asset mapping and source notes
+  assets-manifest/    Delivery asset mapping and source notes
 public/
   assets/             Runtime images, fonts, videos, GLB files, and hero frames
 scripts/
@@ -19,6 +19,9 @@ scripts/
   check-assets.mjs    Validates required delivery assets
   serve-preview.mjs   Local preview server with /ztovalue prefix
 ```
+
+The delivery asset manifest is stored at
+`src/assets-manifest/delivery-assets.json`.
 
 ## Local Verification
 
