@@ -24,6 +24,7 @@ scripts/
 
 ```bash
 npm install
+npm run check:copy
 npm run check:localization
 npm run check:assets
 npm run build

@@ -8,6 +8,7 @@
     "build:hero-sequence": "node scripts/build-hero-sequence.mjs",
     "localize": "node scripts/localize-site.mjs",
     "check:assets": "node scripts/check-assets.mjs",
+    "check:copy": "node scripts/check-brand-copy.mjs",
     "check:localization": "node scripts/check-localization.mjs",
     "check:links": "node scripts/check-links.mjs dist /ztovalue/",
     "preview": "node scripts/serve-preview.mjs dist /ztovalue 4179"

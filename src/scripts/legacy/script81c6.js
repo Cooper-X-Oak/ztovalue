@@ -229,8 +229,8 @@ Fancybox.bind('[data-fancybox]', {
 
   $ (function () {
     const inquiryEmail = 'zhengtuo@ztovalve.com';
-    const staticMirrorMessage = '当前网站不接收附件上传。请在打开的邮件中添加图纸、清单或项目文件。';
-    const staticCatalogMessage = '当前为静态产品展示。需要完整型号、图纸或选型资料，请进入产品页或联系正拓。';
+    const staticMirrorMessage = '网站不接收附件上传。请在打开的邮件中添加图纸、清单或项目文件。';
+    const staticCatalogMessage = '需要完整型号、图纸或选型资料，请查看具体产品或联系正拓。';
 
     const openInquiryEmail = function (subject, fields) {
       const body = fields
