@@ -15,6 +15,7 @@ docs/
 
 # Local visual experiments and generated review evidence
 .grok/
+.scratch/
 output/
 tmp/
 

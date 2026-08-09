@@ -73,6 +73,42 @@
       },
       "decision": "rejected",
       "decisionReason": "The compressed review showed insufficient subject clarity and an overly dark composition. It must not be integrated or committed as a website asset."
+    },
+    {
+      "id": "benefits-globe-front-scan-pair",
+      "purpose": "homepage benefits section matched product-photo and engineering-line scan pair",
+      "sourceDirection": "Zhengtuo local 2025 product cards, especially the tall handwheel-operated flanged-valve family; ROKE reference used for the matched photo-to-line visual language only",
+      "prompt": "Create a premium industrial product catalog photograph of one stainless-steel flanged globe valve from a Chinese valve manufacturer product range. Strict orthographic front elevation, camera perfectly level and centered, absolutely no three-quarter perspective. Horizontal flow axis with identical circular flanges at left and right, symmetric cast stainless valve body, bolted bonnet, tall rising stem and a dark graphite handwheel centered directly above the body. The entire valve must be visible with generous white space, vertically composed for a very tall narrow website panel. Clean brushed and cast 316 stainless steel surfaces, controlled studio highlights, realistic machining, credible fasteners and flange holes, subtle soft contact shadow only. Pure white background. No pipes, no people, no labels, no logo, no letters, no measurements, no border, no extra objects. Product silhouette must be mechanically plausible and clean enough to convert into an exact engineering outline drawing. Reference visual language: restrained premium ROKE-style industrial website product photography, but depict an original Zhengtuo-style globe valve rather than copying any branded product.",
+      "candidate": {
+        "file": ".scratch/image-2/benefits-globe-valve/zhengtuo-globe-front-20260809-223641-384-b4460607.png",
+        "sha256": "50831d5d4182315618e68f95c2c0d3b7941ae8141b978064d7159ff329c2c7b0",
+        "bytes": 1067818,
+        "width": 858,
+        "height": 1834,
+        "signatureVerified": true
+      },
+      "decision": "accepted_with_scope_limit",
+      "decisionReason": "Accepted as an original category-level Zhengtuo globe-valve visualization. It is not an exact dimensional SKU record or manufacturing evidence.",
+      "selectedAssets": [
+        {
+          "file": "public/assets/upload/ztovalve/generated/benefits-globe-front-photo-v1.avif",
+          "sha256": "bfb6053ba8f697529c86aacaa0a6ba3190ed22e575980f462bb846bd84a80edf",
+          "bytes": 46503,
+          "width": 848,
+          "height": 2134,
+          "role": "orthographic product photo",
+          "generatedIllustration": true
+        },
+        {
+          "file": "public/assets/upload/ztovalve/generated/benefits-globe-front-line-v1.avif",
+          "sha256": "f23342649d27f35fd4707e0abcd713493f52754b991f1db1978bbeef83c8ce18",
+          "bytes": 30118,
+          "width": 848,
+          "height": 2134,
+          "role": "pixel-aligned engineering line derivative",
+          "derivedFrom": "benefits-globe-front-photo-v1.avif"
+        }
+      ]
     }
   ]
 }
