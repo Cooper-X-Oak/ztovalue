@@ -58,6 +58,22 @@ requireFile('src/scripts/legacy/script81c6.js');
 requireFile('src/pages/index.html');
 requireFile('src/pages/catalog/index.html');
 
+for (const asset of [
+  'public/assets/downloads/ztovalve-product-catalog-2023.pdf',
+  'public/assets/downloads/ztovalve-vacuum-valves-2025.pdf',
+  'public/assets/downloads/ztovalve-fixed-ball-valve-10k-150lb.pdf',
+  'public/assets/downloads/ztovalve-flange-ball-valve-10k-150lb.pdf',
+  'public/assets/downloads/ztovalve-high-platform-ball-valve-pn16.pdf',
+  'public/assets/downloads/ztovalve-threaded-check-valve.pdf',
+  'public/assets/downloads/ztovalve-flange-dimensions.pdf',
+  'public/assets/upload/ztovalve/factory-valve-inspection-2024.webp',
+  'public/assets/upload/ztovalve/factory-valve-assembly-2024.webp',
+  'public/assets/upload/ztovalve/factory-valve-production-2024.webp',
+  'public/assets/upload/ztovalve/silent-product-video-captions.zh-CN.vtt'
+]) {
+  requireFile(asset);
+}
+
 const forbiddenParts = [
   `${path.sep}.scratch${path.sep}`,
   `${path.sep}docs${path.sep}engineering${path.sep}`,

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "brand": "ZTOVALVE / 正拓阀门",
+  "sourceCatalog": "local archive: 01阀门企业/Z正特",
+  "contentAuthority": [
+    {
+      "source": "2022/简介.txt",
+      "use": "company profile, product scope, materials, industries and manufacturing capabilities",
+      "caution": "time-sensitive registrations, certificate counts and named customer claims are not promoted as current website guarantees"
+    },
+    {
+      "source": "2021/正拓阀门网站资料/OK/网站资料.doc",
+      "use": "historical website content reference"
+    },
+    {
+      "source": "2023/正拓综合目录2023/正拓综合样册+.pdf",
+      "output": "public/assets/downloads/ztovalve-product-catalog-2023.pdf"
+    },
+    {
+      "source": "2025/正拓阀门 真空系列产品画册+.pdf",
+      "output": "public/assets/downloads/ztovalve-vacuum-valves-2025.pdf"
+    },
+    {
+      "source": "2023/样本图/*.pdf",
+      "output": "public/assets/downloads/ztovalve-*.pdf"
+    },
+    {
+      "source": "2024/阀门拍摄828/P1151180.JPG, P1151213.JPG, P1151233.JPG",
+      "output": "public/assets/upload/ztovalve/factory-valve-*-2024.webp"
+    }
+  ],
+  "contact": {
+    "company": "正拓阀门有限公司",
+    "phone": ["0577-86913387", "0577-86885400"],
+    "fax": "0577-86913377",
+    "email": "zhengtuo@ztovalve.com",
+    "website": "www.ztovalve.com",
+    "address": "浙江省温州市龙湾区永中街道度山路178号"
+  }
+}

@@ -228,8 +228,17 @@ Fancybox.bind('[data-fancybox]', {
   }
 
   $ (function () {
-    const staticMirrorMessage = '这是前端学习镜像，不会提交或收集数据。';
-    const staticCatalogMessage = '静态学习镜像展示完整产品目录，未包含原站的动态分类和产品详情接口。';
+    const inquiryEmail = 'zhengtuo@ztovalve.com';
+    const staticMirrorMessage = '当前网站不接收附件上传。请在打开的邮件中添加图纸、清单或项目文件。';
+    const staticCatalogMessage = '当前为静态产品展示。需要完整型号、图纸或选型资料，请进入产品页或联系正拓。';
+
+    const openInquiryEmail = function (subject, fields) {
+      const body = fields
+        .filter((field) => field[1])
+        .map((field) => `${field[0]}：${field[1]}`)
+        .join('\n');
+      window.location.href = `mailto:${inquiryEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    };
 
     $('[data-bs-toggle="offcanvas"]').attr('aria-label', '打开菜单');
     $('.btn-close').attr('aria-label', '关闭');
@@ -600,7 +609,14 @@ Fancybox.bind('[data-fancybox]', {
       });
 
       if (!isValidated) return false;
-      alert(staticMirrorMessage);
+      openInquiryEmail('正拓阀门产品询价', [
+        ['姓名', form.find('#RequestModalAuthor').val()],
+        ['电话', form.find('#RequestModalPhone').val()],
+        ['邮箱', form.find('#RequestModalEmail').val()],
+        ['公司', form.find('#RequestModalCompany').val()],
+        ['需求', form.find('#RequestModalComment').val()],
+      ]);
+      $('#RequestModal').modal('hide');
       return false;
 
       let userfiles = [];
@@ -676,7 +692,13 @@ Fancybox.bind('[data-fancybox]', {
       // console.log(userfiles);
 
       if (!isValidated) return false;
-      alert(staticMirrorMessage);
+      openInquiryEmail('正拓阀门网站询价', [
+        ['姓名', form.find('#FeedbackFormAuthor').val()],
+        ['电话', form.find('#FeedbackFormPhone').val()],
+        ['邮箱', form.find('#FeedbackFormEmail').val()],
+        ['公司', form.find('#FeedbackFormCompany').val()],
+        ['需求', form.find('#FeedbackFormComment').val()],
+      ]);
       return false;
 
       let data = {

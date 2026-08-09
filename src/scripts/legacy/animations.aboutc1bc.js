@@ -16,8 +16,8 @@ document.addEventListener("DOMContentLoaded", (event) => {
   gsap.registerPlugin(TextPlugin);
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const companyText = "<span>ROKE Fluid Equipment</span> 成立于 2008 年，专注于为关键生产过程供应不锈钢、钛等材料的管路配件、阀门和管接头。BHS RUS 是 ROKE Fluid Equipment 工厂及其全系列产品在俄罗斯的官方独家经销商。";
-  const productText = "<span>产品</span> 我们生产并供应碳钢、316/316L 不锈钢、双相钢、超级双相钢、哈氏合金、蒙乃尔合金、因科镍合金、因科洛伊合金和钛材产品。";
+  const companyText = "<span>正拓阀门</span> 位于浙江温州龙湾，围绕严苛工况阀门开展研发、制造、试验检测和销售服务，为工业客户提供产品选型与流体控制配套支持。";
+  const productText = "<span>产品</span> 覆盖球阀、闸阀、截止阀、止回阀、过滤器及非标阀门，可按标准、压力等级、材质、介质和温度要求进一步确认配置。";
 
   if (!reducedMotion) {
     $('.about-hero-text-1, .about-hero-text-2').empty();

@@ -1270,7 +1270,7 @@ h1, h2, h3,
 .bestseller-item-price {
   font-size: 1rem;
   cursor: pointer;
-  color: var(--brand-dark-gray-secondary);
+  color: #545b60;
   transition: color .25s ease-in-out;
 }
 
@@ -1606,7 +1606,7 @@ h1, h2, h3,
 
 /* color: var(--brand-dark-gray-primary); */
 .homepage-card-item-price {
-  color: var(--brand-dark-gray-secondary);
+  color: #545b60;
   line-height: 170%;
   transition: color .25s ease-in-out;
   cursor: pointer;
@@ -1712,7 +1712,7 @@ h1, h2, h3,
 
 .homepage-banner-item-link {
   font-size: 1rem;
-  color: #868686;
+  color: #555d62;
   line-height: 130%;
 }
 
@@ -2048,7 +2048,11 @@ background-position-x: center; */
 }
 
 .footer-block-list {
-  color: var(--brand-dark-gray-primary);
+  color: #a8a8a8;
+}
+
+.footer-block-list a {
+  color: #a8a8a8;
 }
 
 .footer-block-list a:hover {

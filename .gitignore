@@ -12,3 +12,11 @@ validation-results/
 playwright-report/
 test-results/
 docs/
+
+# Local visual experiments and generated review evidence
+.grok/
+output/
+tmp/
+
+# Historical browser-compatible Hero fallback experiment; AVIF is authoritative
+public/assets/upload/images/zt-hero-fixed-ball-valve/*.webp

@@ -24,6 +24,7 @@ scripts/
 
 ```bash
 npm install
+npm run check:localization
 npm run check:assets
 npm run build
 npm run preview
@@ -43,3 +44,14 @@ the `gh-pages` branch to:
 ```text
 https://cooper-x-oak.github.io/ztovalue/
 ```
+
+## Localization Sources
+
+The public Chinese site uses ZTOVALVE company material from the local business
+archive rather than the historical ROKE identity. Source-to-output provenance is
+recorded in `src/assets-manifest/localization-source-map.json`.
+
+The deployment is static. Inquiry forms open a prefilled email draft instead of
+posting personal information to a server-side form endpoint. Product documents
+under `public/assets/downloads/` are provided for preliminary selection; final
+specifications and delivery requirements must be confirmed for each project.
