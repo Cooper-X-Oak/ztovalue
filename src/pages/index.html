@@ -41,17 +41,20 @@
     letter-spacing: 0;
   }
 
-  .zt-hero-wordmark-wrap {
-    display: none !important;
+  .zt-hero-title-svg-wrapper {
+    aspect-ratio: 4 / 1;
   }
 
-  .hero-title-wordmark {
-    color: #3c4348;
-    font-size: 112px;
-    font-weight: 700;
+  .zt-hero-title-svg {
+    overflow: visible;
+  }
+
+  .zt-hero-title-svg text {
+    fill: #3c4348;
+    font-family: "Arial Black", Arial, Helvetica, sans-serif;
+    font-size: 270px;
+    font-weight: 900;
     letter-spacing: 0;
-    line-height: .85;
-    text-transform: uppercase;
   }
 
   .zt-hero-product-image {
@@ -76,11 +79,8 @@
 
   .zt-hero-sequence-canvas {
     display: block;
-    height: 100%;
     opacity: 0;
-    position: absolute;
-    inset: 0;
-    width: 100%;
+    will-change: opacity;
   }
 
   .hero-frames.is-sequence-ready .zt-hero-product-image {
@@ -89,10 +89,6 @@
 
   .hero-frames.is-sequence-ready .zt-hero-sequence-canvas {
     opacity: 1;
-  }
-
-  #image-sequence.zt-hero-sequence-canvas {
-    transform: translate(-50%, -50%) scale(.74);
   }
 
   @media (min-width: 992px) {
@@ -152,17 +148,6 @@
     min-height: 96px;
   }
 
-  @media (min-width: 1200px) {
-    .hero-title-wordmark {
-      font-size: 148px;
-    }
-  }
-
-  @media (min-width: 1600px) {
-    .hero-title-wordmark {
-      font-size: 184px;
-    }
-  }
 </style>
 </head>
   <body class="d-flex flex-column min-vh-100">
@@ -245,6 +230,18 @@
       <div class="hero-elements position-relative w-100 h-100">
         <div class="hero-title">
           <div class="hero-title-wrapper position-relative w-100 h-100">
+            <div class="hero-title-svg-wrapper zt-hero-title-svg-wrapper">
+              <svg
+                class="hero-title-svg zt-hero-title-svg"
+                viewBox="0 0 1200 300"
+                role="img"
+                aria-labelledby="zt-hero-title"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <title id="zt-hero-title">ZTOVALVE</title>
+                <text x="20" y="270" textLength="1160" lengthAdjust="spacingAndGlyphs">ZTOVALVE</text>
+              </svg>
+            </div>
           </div>
 
           <div class="position-absolute start-0 end-0 top-0 bottom-0">
@@ -254,7 +251,7 @@
                               src="/ztovalue/assets/hero/fixed-ball-valve-mobile-fallback.png"
                               alt="正拓法兰固定式球阀"
                             />
-                            <canvas id="image-sequence" class="zt-hero-sequence-canvas" width="960" height="540"></canvas>
+                            <canvas id="image-sequence" class="zt-hero-sequence-canvas" width="1920" height="1080"></canvas>
             </div>
           </div>
 
@@ -1673,7 +1670,7 @@
           <script type="text/javascript" src="/ztovalue/assets/scripts/loader6a20.js"></script>
       <script type="text/javascript" src="/ztovalue/assets/scripts/gsap.min25eb.js"></script>
       <script type="text/javascript" src="/ztovalue/assets/scripts/ScrollTrigger.min4884.js"></script>
-            <script type="text/javascript" src="/ztovalue/assets/scripts/animations.homefbd5.js"></script>
+            <script type="text/javascript" src="/ztovalue/assets/scripts/animations.homefbd5.js?v=20260809-5"></script>
               <script type="module" src="/ztovalue/assets/scripts/models8be1.js"></script>
         <script type="text/javascript" src="/ztovalue/assets/scripts/script81c6.js"></script>
     <!--<script src="//cdn.callibri.ru/callibri.js" type="text/javascript" charset="utf-8" defer></script> -->

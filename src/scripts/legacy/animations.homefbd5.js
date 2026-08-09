@@ -1,7 +1,7 @@
 'use strict';
 
-var ROKE_HERO_TITLE_WIDTH = 817;
-var ROKE_HERO_TITLE_HEIGHT = 204;
+var HERO_TITLE_WIDTH = 1200;
+var HERO_TITLE_HEIGHT = 300;
 var heroMotionMediaQuery = window.matchMedia
   ? window.matchMedia('(prefers-reduced-motion: reduce)')
   : { matches: false };
@@ -15,7 +15,9 @@ function clampHeroHeight(value, min, max) {
 function measureHeroLayout() {
   var heroElements = document.querySelector('.hero-elements');
   var heroTitle = document.querySelector('.hero-title');
+  var heroTitleSvgWrapper = document.querySelector('.hero-title-svg-wrapper');
   var heroElementsRect = heroElements ? heroElements.getBoundingClientRect() : { width: 0, height: 0 };
+  var heroElementsStyle = heroElements ? window.getComputedStyle(heroElements) : null;
   var heroTitleInnerWidth = 0;
 
   if (heroTitle) {
@@ -33,12 +35,15 @@ function measureHeroLayout() {
     heroTitleInnerWidth = heroElementsRect.width;
   }
 
-  var syntheticTitleHeight = heroTitleInnerWidth * ROKE_HERO_TITLE_HEIGHT / ROKE_HERO_TITLE_WIDTH;
-  var heroElementsHeight = Math.round(heroElementsRect.height);
-  var rokeStartHeight = syntheticTitleHeight / 4 || 56;
-  var transparentAssetStartFloor = heroElementsHeight * 0.34;
-  var startHeightMax = Math.max(56, heroElementsHeight * 0.35);
-  var startHeight = Math.round(clampHeroHeight(Math.max(rokeStartHeight, transparentAssetStartFloor), 56, startHeightMax));
+  var syntheticTitleHeight = heroTitleInnerWidth * HERO_TITLE_HEIGHT / HERO_TITLE_WIDTH;
+  var measuredTitleHeight = heroTitleSvgWrapper
+    ? heroTitleSvgWrapper.getBoundingClientRect().height
+    : syntheticTitleHeight;
+  var verticalPadding = heroElementsStyle
+    ? (parseFloat(heroElementsStyle.paddingTop) || 0) + (parseFloat(heroElementsStyle.paddingBottom) || 0)
+    : 0;
+  var heroElementsHeight = Math.round(Math.max(0, heroElementsRect.height - verticalPadding));
+  var startHeight = Math.round(clampHeroHeight(measuredTitleHeight / 4, 56, heroElementsHeight));
 
   return {
     heroElementsHeight: heroElementsHeight,
@@ -49,9 +54,7 @@ function measureHeroLayout() {
 }
 
 var initialHeroLayout = measureHeroLayout();
-var initialHeroFramesHeight = heroMotionMediaQuery.matches && initialHeroLayout.heroElementsHeight
-  ? initialHeroLayout.heroElementsHeight
-  : initialHeroLayout.startHeight;
+var initialHeroFramesHeight = initialHeroLayout.startHeight;
 
 // console.log('heroFramesStartHeight: ', initialHeroLayout.startHeight);
 // console.log('heroElementsHeight: ', initialHeroLayout.heroElementsHeight);
@@ -61,14 +64,15 @@ $('.hero-frames')
   .toggleClass('is-static-sample', !!isHeroStaticSample)
   .height(initialHeroFramesHeight);
 
-document.addEventListener("DOMContentLoaded", (event) => {
+function initHomeAnimations() {
+  document.documentElement.dataset.heroAnimationInit = 'true';
   gsap.registerPlugin(ScrollTrigger);
   const reducedMotion = heroMotionMediaQuery.matches;
 
   const applyHeroFrameStart = () => {
     const layout = measureHeroLayout();
     gsap.set('.hero-frames', {
-      height: reducedMotion && layout.heroElementsHeight ? layout.heroElementsHeight : layout.startHeight
+      height: layout.startHeight
     });
     return layout;
   };
@@ -88,7 +92,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
   //   }
   // });
 
-  if (!reducedMotion && document.querySelector('.hero-title-svg-wrapper')) {
+  if (document.querySelector('.hero-title-svg-wrapper')) {
     gsap.to('.hero-title-svg-wrapper', {
       bottom: '110%',
       scrollTrigger: {
@@ -96,12 +100,13 @@ document.addEventListener("DOMContentLoaded", (event) => {
         scrub: true,
         start: 'top',
         end: 'bottom top',
+        invalidateOnRefresh: true,
         // markers: true,
       }
     });
   }
 
-  if (!reducedMotion && document.querySelector('.hero-title-svg')) {
+  if (document.querySelector('.hero-title-svg')) {
     gsap.to('.hero-title-svg', {
       opacity: 0,
       scrollTrigger: {
@@ -109,41 +114,37 @@ document.addEventListener("DOMContentLoaded", (event) => {
         scrub: true,
         start: 'top',
         end: 'bottom top',
+        invalidateOnRefresh: true,
         // markers: true,
       }
     });
   }
 
-  if (reducedMotion) {
-    gsap.set('.hero-info', { opacity: 1, y: 0 });
-  } else {
-    gsap.to('.hero-info', {
-      opacity: 1,
-      y: 0,
-      scrollTrigger: {
-        trigger: '.hero-wrapper',
-        scrub: true,
-        start: 'bottom top',
-        end: 'bottom',
-        duration: 2,
-      }
-    });
+  gsap.to('.hero-info', {
+    opacity: 1,
+    y: 0,
+    scrollTrigger: {
+      trigger: '.hero-wrapper',
+      scrub: true,
+      start: 'bottom top',
+      end: 'bottom',
+      duration: 2,
+    }
+  });
 
 
-    gsap.fromTo('.hero-frames', {
-      height: () => measureHeroLayout().startHeight
-    }, {
-      height: () => measureHeroLayout().heroElementsHeight,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '.hero-wrapper',
-        scrub: true,
-        start: 'top',
-        end: 'bottom',
-        invalidateOnRefresh: true,
-      }
-    });
-  }
+  gsap.fromTo('.hero-frames', {
+    height: () => measureHeroLayout().startHeight
+  }, {
+    height: () => measureHeroLayout().heroElementsHeight,
+    scrollTrigger: {
+      trigger: '.hero-wrapper',
+      scrub: true,
+      start: 'top',
+      end: 'bottom',
+      invalidateOnRefresh: true,
+    }
+  });
 
 
 
@@ -170,7 +171,11 @@ document.addEventListener("DOMContentLoaded", (event) => {
       urls, // Array of image URLs
       canvas: "#image-sequence", // <canvas> object to draw images to
       clear: true, // only necessary if your images contain transparency
-      onUpdate: () => heroFramesElement && heroFramesElement.classList.add('is-sequence-ready'),
+      allowReducedMotionScroll: true,
+      onUpdate: (index) => {
+        heroFramesElement && heroFramesElement.classList.add('is-sequence-ready');
+        heroSequenceCanvas.dataset.sequenceFrame = String(index);
+      },
       fps: goal31HeroSequence.fps,
       scrollTrigger: {
         trigger: '.hero-wrapper',
@@ -235,7 +240,8 @@ document.addEventListener("DOMContentLoaded", (event) => {
   Returns a Tween instance
   */
   function imageSequence(config) {
-    let playhead = {frame: 0},
+    let shouldReduceSequenceMotion = reducedMotion && !config.allowReducedMotionScroll,
+        playhead = {frame: 0},
         canvas = gsap.utils.toArray(config.canvas)[0] || console.warn("canvas not defined"),
         ctx = canvas.getContext("2d"),
         curFrame = -1,
@@ -266,7 +272,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
           let frame = nearestLoadedFrame(targetFrame);
           if (frame >= 0 && frame !== curFrame) { // only draw a fully loaded frame
             config.clear && ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(images[frame], 0, 0, canvas.width, canvas.height);
+            ctx.drawImage(images[frame], 0, 0);
             curFrame = frame;
             onUpdate && onUpdate.call(this, frame, images[frame]);
           }
@@ -275,7 +281,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
           if (!drawRequest) {
             drawRequest = requestAnimationFrame(updateImage);
           }
-        };
+    };
     loadedFrames = new Array(config.urls.length).fill(false);
     images = config.urls.map((url, i) => {
       let img = new Image();
@@ -296,13 +302,15 @@ document.addEventListener("DOMContentLoaded", (event) => {
       ease: "none",
       onUpdate: requestDraw,
       duration: images.length / (config.fps || 30),
-      paused: reducedMotion || !!config.paused,
-      scrollTrigger: reducedMotion ? undefined : config.scrollTrigger
+      paused: shouldReduceSequenceMotion || !!config.paused,
+      scrollTrigger: shouldReduceSequenceMotion ? undefined : config.scrollTrigger
     });
   }
 
-  if (reducedMotion) {
-    ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-  }
+}
 
-});
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initHomeAnimations, { once: true });
+} else {
+  initHomeAnimations();
+}

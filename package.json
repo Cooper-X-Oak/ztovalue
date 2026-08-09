@@ -5,9 +5,12 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build-site.mjs",
+    "build:hero-sequence": "node scripts/build-hero-sequence.mjs",
     "check:assets": "node scripts/check-assets.mjs",
     "check:links": "node scripts/check-links.mjs dist /ztovalue/",
     "preview": "node scripts/serve-preview.mjs dist /ztovalue 4179"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "sharp": "^0.35.3"
+  }
 }
