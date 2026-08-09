@@ -69,7 +69,12 @@ for (const asset of [
   'public/assets/upload/ztovalve/factory-valve-inspection-2024.webp',
   'public/assets/upload/ztovalve/factory-valve-assembly-2024.webp',
   'public/assets/upload/ztovalve/factory-valve-production-2024.webp',
-  'public/assets/upload/ztovalve/silent-product-video-captions.zh-CN.vtt'
+  'public/assets/upload/ztovalve/silent-product-video-captions.zh-CN.vtt',
+  'public/assets/upload/ztovalve/optimized/flange-valve-family-image2-2026.webp',
+  'public/assets/upload/ztovalve/optimized/threaded-valve-family-image2-2026.webp',
+  'public/assets/upload/ztovalve/optimized/factory-workshop-wide-2024.webp',
+  'public/assets/upload/ztovalve/optimized/factory-valve-lineup-2024.webp',
+  'public/assets/upload/ztovalve/optimized/factory-assembly-floor-2024.webp'
 ]) {
   requireFile(asset);
 }

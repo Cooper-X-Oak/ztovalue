@@ -56,14 +56,14 @@
       "page": "home",
       "source": "src/pages/index.html",
       "contentStatus": "localized but still broad",
-      "visualStatus": "240-frame Hero is authoritative; 22 supporting images are historical generated assets and several media files originate from the old template",
+      "visualStatus": "240-frame Hero is authoritative; the first flange and threaded banners now use reviewed image-2 category illustrations, while other supporting images and several media files remain historical",
       "priority": "P0",
       "gaps": [
-        "category visuals are not traceable to the current image-2 workflow",
+        "remaining category visuals are not yet traceable to the current image-2 workflow",
         "old template partner graphics and videos remain",
         "product category cards need a consistent art direction"
       ],
-      "action": "retain Hero; replace category cards and banners in controlled batches; remove or replace unrelated legacy media"
+      "action": "retain Hero; continue replacing remaining category cards in controlled batches; remove or replace unrelated legacy media"
     },
     {
       "page": "catalog",
@@ -118,28 +118,28 @@
       "page": "quality",
       "source": "src/pages/why/index.html",
       "contentStatus": "quality and service concepts are present",
-      "visualStatus": "four generic local images are used",
-      "priority": "P0",
-      "gaps": ["inspection evidence is visually generic", "test stages and records are not clearly described"],
-      "action": "replace with 2024 inspection and valve photographs; add a verifiable process narrative"
+      "visualStatus": "2024 real valve, workshop and assembly photographs are used",
+      "priority": "P2",
+      "gaps": ["test stages and records are not clearly described"],
+      "action": "retain real photography and add a verifiable process narrative when current test records are available"
     },
     {
       "page": "service",
       "source": "src/pages/service/index.html",
       "contentStatus": "service commitment is present",
-      "visualStatus": "one generic image is used",
-      "priority": "P0",
-      "gaps": ["service journey is not explicit", "image does not clearly support selection or after-sales work"],
-      "action": "use a real valve or factory image and add inquiry, confirmation, production, delivery and support stages"
+      "visualStatus": "a 2024 assembly-floor photograph is used",
+      "priority": "P2",
+      "gaps": ["service journey can be expanded with current operational detail"],
+      "action": "retain real photography and expand inquiry, confirmation, production, delivery and support stages when current operating detail is confirmed"
     },
     {
       "page": "contact",
       "source": "src/pages/contact/index.html",
       "contentStatus": "current phone, email and address are present",
-      "visualStatus": "one older factory image is used",
-      "priority": "P0",
-      "gaps": ["contact image provenance is unclear", "no concise inquiry checklist near contact methods"],
-      "action": "use 2024 real photography and repeat the minimum selection information"
+      "visualStatus": "a 2024 real workshop photograph is used",
+      "priority": "P2",
+      "gaps": ["no concise inquiry checklist near contact methods"],
+      "action": "retain real photography and repeat the minimum selection information near each contact method"
     },
     {
       "page": "download",

@@ -27,6 +27,17 @@
     {
       "source": "2024/阀门拍摄828/P1151180.JPG, P1151213.JPG, P1151233.JPG",
       "output": "public/assets/upload/ztovalve/factory-valve-*-2024.webp"
+    },
+    {
+      "source": "2024/阀门拍摄828/P1151201.JPG, P1151215.JPG, P1151250.JPG",
+      "output": "public/assets/upload/ztovalve/optimized/factory-*-2024.webp",
+      "use": "quality, service and contact page real photography"
+    },
+    {
+      "source": "src/assets-manifest/image2-generation-batch-20260809.json",
+      "output": "public/assets/upload/ztovalve/optimized/*-image2-2026.webp",
+      "use": "category-level generated illustrations only",
+      "caution": "not factory, certificate, test or exact SKU evidence"
     }
   ],
   "contact": {
