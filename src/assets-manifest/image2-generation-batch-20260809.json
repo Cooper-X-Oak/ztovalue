@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "batchId": "image2-20260809-category-visuals-01",
+  "createdAt": "2026-08-09",
+  "model": "gpt-image-2",
+  "requestedSize": "1536x1024",
+  "requestedQuality": "high",
+  "candidateDirectory": "output/image-2-candidates/20260809-batch1",
+  "review": {
+    "method": "three candidates compressed into one contact sheet before visual inspection",
+    "contactSheetSha256": "7d592a67edabac42487d02ebe2f071479d8e12322c182bc6a2d2c65feef5c53b",
+    "rule": "generated images are category illustrations and must not be presented as factory, certificate, test or exact SKU evidence"
+  },
+  "formatNote": "The endpoint returned PNG bytes when WebP was requested. Those mismatched files failed the image-2 signature gate. The accepted candidates were regenerated with format=png and returned success=true before local WebP conversion.",
+  "items": [
+    {
+      "id": "flange-family-studio",
+      "purpose": "homepage flange valve category banner",
+      "prompt": "High-end commercial industrial product photography for a Chinese valve manufacturer website. A coherent family of three stainless-steel flanged industrial valves, including a flanged ball valve, gate valve, and check valve, arranged as a premium category-level studio composition rather than an exact catalog SKU. Mechanically credible proportions, machined metal, visible flange bolt holes, realistic seals and handwheel details. Products grouped on the right half with generous clean negative space on the left for a website headline. Dark charcoal seamless studio background, restrained cool rim light, subtle floor reflection, precise sharp focus, premium B2B engineering aesthetic. No people, no pipes, no factory, no text, no letters, no logo, no watermark, no certificate.",
+      "candidate": {
+        "file": "flange-family-studio-png-20260809-173838-521-79d0f128.png",
+        "sha256": "ce5b2e109fd5ff6d849099049b2ebd87e97b480a232ec85f45ca5c774221f8c7",
+        "bytes": 2047109,
+        "width": 1536,
+        "height": 1024,
+        "signatureVerified": true
+      },
+      "decision": "accepted_with_scope_limit",
+      "decisionReason": "Suitable as a dark category-level flange-valve illustration; not suitable as evidence for three exact valve models.",
+      "selectedAsset": {
+        "file": "public/assets/upload/ztovalve/optimized/flange-valve-family-image2-2026.webp",
+        "sha256": "483d645b03524fe07e79afd01989fa1a1e4a42b0ece3a4f387b6f45934cd679c",
+        "bytes": 65354,
+        "width": 1536,
+        "height": 1024,
+        "generatedIllustration": true
+      }
+    },
+    {
+      "id": "threaded-family-studio",
+      "purpose": "homepage threaded valve and filter category banner",
+      "prompt": "High-end commercial industrial product photography for a Chinese valve manufacturer website. A compact family of stainless-steel threaded valves and fittings: a threaded ball valve, compact check valve, small gate valve, and Y strainer, presented as a category-level visual rather than exact catalog SKUs. Mechanically credible threaded ports, clean CNC-machined surfaces, accurate handwheel and lever proportions. Products grouped on the right half with generous negative space on the left for a website headline. Soft light-gray seamless studio background with controlled shadows, neutral color, sharp product edges, premium technical catalog aesthetic. No people, no pipes, no text, no letters, no logo, no watermark, no certificate.",
+      "candidate": {
+        "file": "threaded-family-studio-png-20260809-174008-805-1d6159f4.png",
+        "sha256": "90c98887de46c1ae80b8e9a8b3734f11ff98953a7cd7b68098368ef31d65847e",
+        "bytes": 2021343,
+        "width": 1536,
+        "height": 1024,
+        "signatureVerified": true
+      },
+      "decision": "accepted",
+      "decisionReason": "The grouped stainless threaded-valve composition is clear and appropriate for category-level use.",
+      "selectedAsset": {
+        "file": "public/assets/upload/ztovalve/optimized/threaded-valve-family-image2-2026.webp",
+        "sha256": "8573f66f9b6efa9ab76df71224a387e45343d9175082e93ed1ca57a0c4569134",
+        "bytes": 69268,
+        "width": 1536,
+        "height": 1024,
+        "generatedIllustration": true
+      }
+    },
+    {
+      "id": "engineering-selection-scene",
+      "purpose": "custom engineering and selection service visual",
+      "prompt": "Premium B2B engineering service visual for an industrial valve manufacturer website. A dark technical workbench with stainless-steel valve components, a generic flanged valve section, calipers, and abstract blueprint-style line drawings that contain no readable text or numbers. The scene communicates product selection, custom engineering, material confirmation, and dimensional review without claiming a specific factory or exact product model. Composition weighted to the right with generous negative space on the left for website copy. Dark graphite and steel palette, clean directional light, realistic materials, sophisticated commercial photography. No identifiable person, no company logo, no readable text, no certificate, no customer brand, no watermark.",
+      "candidate": {
+        "file": "engineering-selection-scene-png-20260809-173948-676-bd79ab66.png",
+        "sha256": "a344fa643fba02ece8372abc27f20352237935e22d300e1afc7bbc83ef5d1f09",
+        "bytes": 2273283,
+        "width": 1536,
+        "height": 1024,
+        "signatureVerified": true
+      },
+      "decision": "rejected",
+      "decisionReason": "The compressed review showed insufficient subject clarity and an overly dark composition. It must not be integrated or committed as a website asset."
+    }
+  ]
+}
