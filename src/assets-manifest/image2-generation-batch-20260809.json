@@ -89,6 +89,8 @@
       },
       "decision": "accepted_with_scope_limit",
       "decisionReason": "Accepted as an original category-level Zhengtuo globe-valve visualization. It is not an exact dimensional SKU record or manufacturing evidence.",
+      "status": "superseded",
+      "supersededBy": "src/assets-manifest/benefits-complex-globe-scan-v2.json",
       "selectedAssets": [
         {
           "file": "public/assets/upload/ztovalve/generated/benefits-globe-front-photo-v1.avif",

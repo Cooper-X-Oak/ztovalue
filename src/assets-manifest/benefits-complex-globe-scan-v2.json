@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "input": "output\\imagegen\\benefits-complex-globe-diptych-ref-v2.png",
+  "generation": {
+    "model": "gpt-image-2",
+    "referenceMode": "direct-multi-image-edit",
+    "references": [
+      "public/assets/template/images/roke-item-new.avif",
+      "public/assets/template/images/roke-item-inner.avif",
+      "local-archive:ZTOVALVE-flanged-forged-globe-valve"
+    ]
+  },
+  "sourceSize": {
+    "width": 1024,
+    "height": 1536
+  },
+  "crop": {
+    "top": 124,
+    "width": 512,
+    "height": 1288
+  },
+  "outputSize": {
+    "width": 848,
+    "height": 2134
+  },
+  "photo": {
+    "bbox": {
+      "minX": 23,
+      "minY": 54,
+      "maxX": 510,
+      "maxY": 1240,
+      "width": 488,
+      "height": 1187
+    },
+    "center": {
+      "x": 0.5205078125,
+      "y": 0.5023291925465838
+    },
+    "normalizedSize": {
+      "width": 0.953125,
+      "height": 0.921583850931677
+    },
+    "foregroundRatio": 0.5261564077057453,
+    "bboxInkRatio": 0.5990045851920395,
+    "transitionsPerForegroundRow": 6.749789385004212
+  },
+  "drawing": {
+    "bbox": {
+      "minX": 14,
+      "minY": 52,
+      "maxX": 479,
+      "maxY": 1239,
+      "width": 466,
+      "height": 1188
+    },
+    "center": {
+      "x": 0.4814453125,
+      "y": 0.5011645962732919
+    },
+    "normalizedSize": {
+      "width": 0.91015625,
+      "height": 0.922360248447205
+    },
+    "foregroundRatio": 0.2162691673136646,
+    "bboxInkRatio": 0.25761910955044004,
+    "transitionsPerForegroundRow": 62.406565656565654
+  },
+  "alignment": {
+    "sizeDelta": {
+      "width": 0.04296875,
+      "height": 0.0007763975155279379
+    },
+    "centerDelta": {
+      "x": 0.0390625,
+      "y": 0.0011645962732919068
+    },
+    "outlineProfileMae": 0.04685112115303541
+  },
+  "checks": {
+    "matchingScale": true,
+    "matchingCenter": true,
+    "matchingOutlineProfile": true,
+    "usefulPhotoCoverage": true,
+    "detailedDrawing": true
+  },
+  "passed": true,
+  "outputs": [
+    {
+      "file": "public\\assets\\upload\\ztovalve\\generated\\benefits-complex-globe-photo-v2.avif",
+      "bytes": 138500,
+      "sha256": "93746843258e151e3e72fa678e3f56d723acb5e0c1856e3e2c4f27ef188a85a3",
+      "role": "orthographic product photo"
+    },
+    {
+      "file": "public\\assets\\upload\\ztovalve\\generated\\benefits-complex-globe-section-v2.avif",
+      "bytes": 178099,
+      "sha256": "a3780783494ceeaa40a703997226c3652144d4be4535d184bb32936e7edf72f6",
+      "role": "pixel-aligned engineering longitudinal section"
+    }
+  ]
+}
