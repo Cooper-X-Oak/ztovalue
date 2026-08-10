@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "run_id": "20260810-homepage-product-videos",
+  "target": {
+    "environment": "local-candidate",
+    "identity": "999d5e8220f144d7a401d0e172381c7fc2a79028-plus-scoped-working-tree"
+  },
+  "scope": {
+    "status": "applicable",
+    "basis": "Homepage product-family media, runtime loading behavior and responsive delivery changed.",
+    "affected_claims": [
+      "media-artifacts",
+      "desktop-runtime",
+      "mobile-runtime",
+      "reduced-motion",
+      "constrained-network",
+      "loading-performance"
+    ],
+    "unaffected_claims": [
+      "hero-sequence",
+      "catalog-pages",
+      "contact-form"
+    ]
+  },
+  "plan": {
+    "claims": [
+      {
+        "claim_id": "media-artifacts",
+        "statement": "Both delivered product-family videos decode, remain silent, loop cleanly and stay within the declared size budget.",
+        "consumer": "Homepage visitors and browsers",
+        "critical": true,
+        "environment": "local-candidate",
+        "side_effects": "none",
+        "authorization": null,
+        "cleanup_plan": null,
+        "evidence_strategies": [
+          { "type": "artifact-validation", "target": "built MP4 and AVIF assets", "probe": "node scripts/validate-product-family-videos.mjs --profile=final" }
+        ]
+      },
+      {
+        "claim_id": "desktop-runtime",
+        "statement": "At desktop width, the homepage exposes two correctly labelled video cards and plays at most one visible product video.",
+        "consumer": "Desktop homepage visitors",
+        "critical": true,
+        "environment": "local-candidate",
+        "side_effects": "none",
+        "authorization": null,
+        "cleanup_plan": null,
+        "evidence_strategies": [
+          { "type": "browser-runtime", "target": "http://127.0.0.1:4179/ztovalue/index.html", "probe": "agent-browser desktop DOM, geometry and media-state probe" }
+        ]
+      },
+      {
+        "claim_id": "mobile-runtime",
+        "statement": "At mobile width, both cards reflow without horizontal overflow and keep the product video inside the viewport.",
+        "consumer": "Mobile homepage visitors",
+        "critical": true,
+        "environment": "local-candidate",
+        "side_effects": "none",
+        "authorization": null,
+        "cleanup_plan": null,
+        "evidence_strategies": [
+          { "type": "browser-runtime", "target": "390x844 viewport", "probe": "agent-browser mobile geometry probe" }
+        ]
+      },
+      {
+        "claim_id": "reduced-motion",
+        "statement": "With prefers-reduced-motion enabled, product videos do not load or autoplay until explicit user action.",
+        "consumer": "Visitors requesting reduced motion",
+        "critical": true,
+        "environment": "local-candidate",
+        "side_effects": "none",
+        "authorization": null,
+        "cleanup_plan": null,
+        "evidence_strategies": [
+          { "type": "browser-runtime", "target": "reduced-motion emulation", "probe": "browser media-query and media-state probe" }
+        ]
+      },
+      {
+        "claim_id": "constrained-network",
+        "statement": "With Save-Data or 2G-class connection, product videos remain poster-only until explicit user action.",
+        "consumer": "Weak-network and data-saving visitors",
+        "critical": true,
+        "environment": "local-candidate",
+        "side_effects": "none",
+        "authorization": null,
+        "cleanup_plan": null,
+        "evidence_strategies": [
+          { "type": "browser-runtime", "target": "connection constraint simulation", "probe": "runtime logic and isolated DOM execution probe" }
+        ]
+      },
+      {
+        "claim_id": "loading-performance",
+        "statement": "The initial page does not eagerly request both MP4 files; loading is viewport-gated and the final media budget is lower than the legacy pair.",
+        "consumer": "All homepage visitors",
+        "critical": true,
+        "environment": "local-candidate",
+        "side_effects": "none",
+        "authorization": null,
+        "cleanup_plan": null,
+        "evidence_strategies": [
+          { "type": "browser-network", "target": "initial homepage requests", "probe": "performance resource entries and media file sizes" }
+        ]
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "claim_id": "media-artifacts",
+      "status": "checked",
+      "reason": "",
+      "evidence_refs": ["EV-001"],
+      "cleanup_evidence": []
+    },
+    {
+      "claim_id": "desktop-runtime",
+      "status": "checked",
+      "reason": "",
+      "evidence_refs": ["EV-002", "EV-006"],
+      "cleanup_evidence": []
+    },
+    {
+      "claim_id": "mobile-runtime",
+      "status": "checked",
+      "reason": "",
+      "evidence_refs": ["EV-003"],
+      "cleanup_evidence": []
+    },
+    {
+      "claim_id": "reduced-motion",
+      "status": "checked",
+      "reason": "",
+      "evidence_refs": ["EV-004"],
+      "cleanup_evidence": []
+    },
+    {
+      "claim_id": "constrained-network",
+      "status": "checked",
+      "reason": "",
+      "evidence_refs": ["EV-004"],
+      "cleanup_evidence": []
+    },
+    {
+      "claim_id": "loading-performance",
+      "status": "checked",
+      "reason": "",
+      "evidence_refs": ["EV-001", "EV-002", "EV-005", "EV-007"],
+      "cleanup_evidence": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV-001",
+      "type": "artifact-validation",
+      "quality": "direct",
+      "target": "final MP4, AVIF and source-image integrity",
+      "artifact": "production/homepage-product-videos/final-validation.json",
+      "summary": "Both 960x960 H.264 videos are silent, eight seconds, short-GOP, within budget, clean-loop validated and backed by the declared real source-image hashes."
+    },
+    {
+      "id": "EV-002",
+      "type": "browser-runtime",
+      "quality": "direct",
+      "target": "desktop initial load and product section",
+      "artifact": "production/homepage-product-videos/browser-evidence.json#probes.initial_load,desktop_product_section",
+      "summary": "No MP4 loads initially; after entering the product section both cards decode and at most one video plays."
+    },
+    {
+      "id": "EV-003",
+      "type": "browser-runtime",
+      "quality": "direct",
+      "target": "390x844 mobile viewport",
+      "artifact": "production/homepage-product-videos/browser-evidence.json#probes.mobile_product_section",
+      "summary": "Both cards remain within the viewport with no horizontal overflow and one active video."
+    },
+    {
+      "id": "EV-004",
+      "type": "browser-runtime",
+      "quality": "direct",
+      "target": "reduced-motion and Save-Data/2G modes",
+      "artifact": "production/homepage-product-videos/browser-evidence.json#probes.reduced_motion,save_data_2g",
+      "summary": "Constrained modes keep both videos poster-only until explicit play; manual play loads only the selected file."
+    },
+    {
+      "id": "EV-005",
+      "type": "browser-performance",
+      "quality": "direct",
+      "target": "desktop Core Web Vitals probe",
+      "artifact": "production/homepage-product-videos/browser-evidence.json#probes.web_vitals",
+      "summary": "Initial Hero CSS and script both resolve to 58px; measured CLS is 0.0004 after removing the prior first-paint height jump."
+    },
+    {
+      "id": "EV-006",
+      "type": "browser-accessibility",
+      "quality": "direct",
+      "target": "homepage main content",
+      "artifact": "production/homepage-product-videos/browser-evidence.json#probes.accessibility",
+      "summary": "Automated accessibility scan reports zero violations; the remaining incomplete item is an existing layered SVG contrast calculation."
+    },
+    {
+      "id": "EV-007",
+      "type": "build-validation",
+      "quality": "direct",
+      "target": "static build, copy, localization and links",
+      "artifact": "production/homepage-product-videos/browser-evidence.json#probes.build_checks,media_budget",
+      "summary": "Build and scoped content/link checks pass; the new final MP4 pair is 57.3 percent smaller than the legacy pair."
+    }
+  ],
+  "findings": [
+    {
+      "id": "DELIVERY-OBS-001",
+      "claim_id": "loading-performance",
+      "severity": "observation",
+      "kind": "environment-anomaly",
+      "environment": "local-candidate",
+      "subject": "npm run check:assets",
+      "observed": "The global asset check reports one pre-existing file under .scratch/image-2/benefits-globe-valve that is outside the delivered product-video paths.",
+      "expected": "The global asset check should contain only project-delivery assets or explicitly ignore unrelated scratch experiments.",
+      "impact": "It prevents a clean repository-wide asset-check result but does not affect the built homepage, the two new media families or their runtime requests.",
+      "evidence_refs": ["EV-007"],
+      "reproduction": ["Run npm run check:assets from the repository root."],
+      "confidence": "high",
+      "blocking": false
+    }
+  ],
+  "promotion_candidates": [],
+  "verdict": "pass"
+}

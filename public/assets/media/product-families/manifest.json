@@ -1,0 +1,302 @@
+{
+  "version": 1,
+  "generatedAt": "2026-08-10T10:07:12.801Z",
+  "families": {
+    "flange": {
+      "keyframes": [
+        {
+          "id": "F1",
+          "path": "public/assets/media/product-families/flange/keyframes/F1.webp",
+          "sha256": "d51840802e0c454f85b55be27e607c5ae3a7ab496c6cfc98c9c9c0527c26d2b2",
+          "bytes": 51864,
+          "background": "production/homepage-product-videos/image2-backgrounds/flange-01.webp",
+          "products": [
+            {
+              "source": "public/assets/upload/ztovalve/flange-ball-valve.jpg",
+              "sha256": "3a1c148490b73eb949df1358dbbcbad046face90d9edf6b8168a2ec63bc815ac"
+            }
+          ]
+        },
+        {
+          "id": "F2",
+          "path": "public/assets/media/product-families/flange/keyframes/F2.webp",
+          "sha256": "53b8c9f2387d943d079e3db1a11b62704dd012ad3699ca17bd9b45caca1fc2ea",
+          "bytes": 61996,
+          "background": "production/homepage-product-videos/image2-backgrounds/flange-02.webp",
+          "products": [
+            {
+              "source": "public/assets/upload/ztovalve/flange-gate-valve.jpg",
+              "sha256": "ab9ecc1ba29616b9ecfaa56c4c38eed3067f2f8a0c2e913d6256605502857ed4"
+            },
+            {
+              "source": "public/assets/upload/ztovalve/flange-globe-valve.jpg",
+              "sha256": "74b049796fcb660a912dd140afc8f78c59d4bb2957cac64fd573dc4576f14719"
+            }
+          ]
+        },
+        {
+          "id": "F3",
+          "path": "public/assets/media/product-families/flange/keyframes/F3.webp",
+          "sha256": "b2e85ccd20b2dfb047b761cbd8313f344fba3b8e959c94badaccdf671d053cec",
+          "bytes": 46150,
+          "background": "production/homepage-product-videos/image2-backgrounds/flange-03.webp",
+          "products": [
+            {
+              "source": "public/assets/upload/ztovalve/flange-check-valve.jpg",
+              "sha256": "dbbf63efc8fc09d63dace1672723e11bcd0fcff075e3408a85d60984e94ba407"
+            }
+          ]
+        },
+        {
+          "id": "F4",
+          "path": "public/assets/media/product-families/flange/keyframes/F4.webp",
+          "sha256": "ed756d2eece8840b1be348af661ebef40ae8a5733a49bc3b17a0b1236b958195",
+          "bytes": 68274,
+          "background": "production/homepage-product-videos/image2-backgrounds/flange-04.webp",
+          "products": [
+            {
+              "source": "public/assets/upload/ztovalve/flange-strainer.jpg",
+              "sha256": "dad4469674ea81067836aea77f1e3b2d8868983151eba6318f665624e647a62a"
+            },
+            {
+              "source": "public/assets/upload/ztovalve/flange-ball-valve.jpg",
+              "sha256": "3a1c148490b73eb949df1358dbbcbad046face90d9edf6b8168a2ec63bc815ac"
+            }
+          ]
+        },
+        {
+          "id": "F5",
+          "path": "public/assets/media/product-families/flange/keyframes/F5.webp",
+          "sha256": "ba12c98f8c32271e4d3e033e857aa0cc85faca4b87458c63ac4cf4e175f06f4b",
+          "bytes": 73788,
+          "background": "production/homepage-product-videos/image2-backgrounds/flange-05.webp",
+          "products": [
+            {
+              "source": "public/assets/upload/ztovalve/flange-gate-valve.jpg",
+              "sha256": "ab9ecc1ba29616b9ecfaa56c4c38eed3067f2f8a0c2e913d6256605502857ed4"
+            },
+            {
+              "source": "public/assets/upload/ztovalve/flange-check-valve.jpg",
+              "sha256": "dbbf63efc8fc09d63dace1672723e11bcd0fcff075e3408a85d60984e94ba407"
+            },
+            {
+              "source": "public/assets/upload/ztovalve/flange-ball-valve.jpg",
+              "sha256": "3a1c148490b73eb949df1358dbbcbad046face90d9edf6b8168a2ec63bc815ac"
+            },
+            {
+              "source": "public/assets/upload/ztovalve/flange-globe-valve.jpg",
+              "sha256": "74b049796fcb660a912dd140afc8f78c59d4bb2957cac64fd573dc4576f14719"
+            },
+            {
+              "source": "public/assets/upload/ztovalve/flange-strainer.jpg",
+              "sha256": "dad4469674ea81067836aea77f1e3b2d8868983151eba6318f665624e647a62a"
+            }
+          ]
+        }
+      ],
+      "poster": {
+        "path": "public/assets/media/product-families/flange/poster.avif",
+        "sha256": "00b695d61af7502d18daec0aa4c150814c6627c171abfab484d660a7d8e3c124",
+        "bytes": 11332
+      },
+      "preview": {
+        "path": "public/assets/media/product-families/flange/ztovalue-flange-family-preview.mp4",
+        "sha256": "edaae34aaf65af51a49ca1adfc8375ab30b62fa693b5f2395654087880a4f0ac",
+        "bytes": 373880,
+        "probe": {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "h264",
+              "width": 540,
+              "height": 540,
+              "pix_fmt": "yuv420p",
+              "r_frame_rate": "15/1",
+              "nb_frames": "120"
+            }
+          ],
+          "format": {
+            "duration": "8.000000",
+            "size": "373880",
+            "bit_rate": "373880"
+          }
+        }
+      },
+      "final": {
+        "path": "public/assets/media/product-families/flange/ztovalue-flange-family.mp4",
+        "sha256": "6df307410e6608aa3a61ac6762e5bf619608d14d2e4a8b739aaae9f54ea787ba",
+        "bytes": 1563921,
+        "probe": {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "h264",
+              "width": 960,
+              "height": 960,
+              "pix_fmt": "yuv420p",
+              "r_frame_rate": "30/1",
+              "nb_frames": "240"
+            }
+          ],
+          "format": {
+            "duration": "8.000000",
+            "size": "1563921",
+            "bit_rate": "1563921"
+          }
+        }
+      }
+    },
+    "threaded": {
+      "keyframes": [
+        {
+          "id": "T1",
+          "path": "public/assets/media/product-families/threaded/keyframes/T1.webp",
+          "sha256": "631f43c0d97a88d7bca03c8f2f4abe328a3a5990aab771c3ca60bc8beb362df3",
+          "bytes": 56038,
+          "background": "production/homepage-product-videos/image2-backgrounds/threaded-01.webp",
+          "products": [
+            {
+              "source": "public/assets/upload/ztovalve/korean-thread-ball-valve.jpg",
+              "sha256": "1a3b22bcf718591396fcf83b0abef8e9a3239def5646ee46f182876473b02479"
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "path": "public/assets/media/product-families/threaded/keyframes/T2.webp",
+          "sha256": "9bc5016380395e5909b0132c6c934602838aa4d53c3835fbed032355e7ea1be8",
+          "bytes": 56854,
+          "background": "production/homepage-product-videos/image2-backgrounds/threaded-02.webp",
+          "products": [
+            {
+              "source": "public/assets/upload/ztovalve/threaded-high-platform-ball-valve.jpg",
+              "sha256": "aa5a37c3905898e72c7015b0542f607f3eb1224ef43191d2ab34e59a1ec2ee5b"
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "path": "public/assets/media/product-families/threaded/keyframes/T3.webp",
+          "sha256": "dcf021226807457d01b74415c29561461826a25fcb60e893199da0f8c350fabb",
+          "bytes": 43278,
+          "background": "production/homepage-product-videos/image2-backgrounds/threaded-03.webp",
+          "products": [
+            {
+              "source": "public/assets/upload/ztovalve/lift-thread-check-valve.jpg",
+              "sha256": "04677a730fbdcab09400c072932e266d14bd3d5bc72270bb28765c9696ee9791"
+            },
+            {
+              "source": "public/assets/upload/ztovalve/swing-thread-check-valve.jpg",
+              "sha256": "a28a9f47f6e7be03821bed08de8c2a801f2b69420587ae6c5870ccead0a5774b"
+            },
+            {
+              "source": "public/assets/upload/ztovalve/vertical-thread-check-valve.jpg",
+              "sha256": "a864fa91012715f02a1ec33250cd923047bc3999ce6079e47d4ffccbd2ca499a"
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "path": "public/assets/media/product-families/threaded/keyframes/T4.webp",
+          "sha256": "5a72138a78a540ce8b39d41e67b3632b17e0217eabaa50e52230e59d3eaacf3d",
+          "bytes": 68522,
+          "background": "production/homepage-product-videos/image2-backgrounds/threaded-04.webp",
+          "products": [
+            {
+              "source": "public/assets/upload/ztovalve/thread-gate-valve.jpg",
+              "sha256": "6d4a987b337c292966eb685ae6752980f3ad0e2aae8ea80b1c6dbb9288b4dd43"
+            },
+            {
+              "source": "public/assets/upload/ztovalve/american-thread-globe-valve.jpg",
+              "sha256": "c50f2acfa0a5e6ff8978422f7469c261b069e3a797dde72bf48b6b3ab8be0229"
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "path": "public/assets/media/product-families/threaded/keyframes/T5.webp",
+          "sha256": "4110bceceea912feded853853286236372a8bf381b43c39ff8e26952143ce427",
+          "bytes": 37370,
+          "background": "production/homepage-product-videos/image2-backgrounds/threaded-05.webp",
+          "products": [
+            {
+              "source": "public/assets/upload/ztovalve/thread-gate-valve.jpg",
+              "sha256": "6d4a987b337c292966eb685ae6752980f3ad0e2aae8ea80b1c6dbb9288b4dd43"
+            },
+            {
+              "source": "public/assets/upload/ztovalve/lift-thread-check-valve.jpg",
+              "sha256": "04677a730fbdcab09400c072932e266d14bd3d5bc72270bb28765c9696ee9791"
+            },
+            {
+              "source": "public/assets/upload/ztovalve/korean-thread-ball-valve.jpg",
+              "sha256": "1a3b22bcf718591396fcf83b0abef8e9a3239def5646ee46f182876473b02479"
+            },
+            {
+              "source": "public/assets/upload/ztovalve/american-thread-globe-valve.jpg",
+              "sha256": "c50f2acfa0a5e6ff8978422f7469c261b069e3a797dde72bf48b6b3ab8be0229"
+            },
+            {
+              "source": "public/assets/upload/ztovalve/thread-bottom-valve.jpg",
+              "sha256": "da64f7dd21dcdd7b95168bc9b32a6c9d431b7f621d99f757cf737e86b7689ad4"
+            }
+          ]
+        }
+      ],
+      "poster": {
+        "path": "public/assets/media/product-families/threaded/poster.avif",
+        "sha256": "dea128586d8518e7d3efe295bd8cbb1eeb6b66b0e345251697a372fe13be2333",
+        "bytes": 11763
+      },
+      "preview": {
+        "path": "public/assets/media/product-families/threaded/ztovalue-threaded-family-preview.mp4",
+        "sha256": "636c4394f2aeb0ee38842e4868e0349f4a7c33116b74afacae8521b587350633",
+        "bytes": 316561,
+        "probe": {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "h264",
+              "width": 540,
+              "height": 540,
+              "pix_fmt": "yuv420p",
+              "r_frame_rate": "15/1",
+              "nb_frames": "120"
+            }
+          ],
+          "format": {
+            "duration": "8.000000",
+            "size": "316561",
+            "bit_rate": "316561"
+          }
+        }
+      },
+      "final": {
+        "path": "public/assets/media/product-families/threaded/ztovalue-threaded-family.mp4",
+        "sha256": "dad9c50df9fe9667bea54fcbab7fa5117f8b26bdd545f05a4679df98dad75fbe",
+        "bytes": 1317205,
+        "probe": {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "h264",
+              "width": 960,
+              "height": 960,
+              "pix_fmt": "yuv420p",
+              "r_frame_rate": "30/1",
+              "nb_frames": "240"
+            }
+          ],
+          "format": {
+            "duration": "8.000000",
+            "size": "1317205",
+            "bit_rate": "1317205"
+          }
+        }
+      }
+    }
+  }
+}

@@ -245,8 +245,13 @@ Fancybox.bind('[data-fancybox]', {
     $('#Model360Modal').attr('aria-label', '360° 产品模型');
     $('.homepage-banner-item-360-toggle')
       .attr({ role: 'button', tabindex: '0', 'aria-label': '查看 360° 产品模型' });
-    $('.video-item-controls-play')
-      .attr({ role: 'button', tabindex: '0', 'aria-label': '播放视频' });
+    $('.video-item-controls-play').each(function () {
+      $(this).attr({
+        role: 'button',
+        tabindex: '0',
+        'aria-label': $(this).data('play-label') || '播放视频',
+      });
+    });
     $('.grid-toggle-item').each(function () {
       $(this).attr({
         role: 'button',

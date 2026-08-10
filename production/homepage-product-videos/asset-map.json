@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "canvas": 960,
+  "families": {
+    "flange": {
+      "posterShot": "F1",
+      "shots": [
+        {
+          "id": "F1",
+          "background": "production/homepage-product-videos/image2-backgrounds/flange-01.webp",
+          "products": [
+            { "source": "public/assets/upload/ztovalve/flange-ball-valve.jpg", "sha256": "3a1c148490b73eb949df1358dbbcbad046face90d9edf6b8168a2ec63bc815ac", "x": 205, "y": 245, "width": 550, "rotation": -2 }
+          ]
+        },
+        {
+          "id": "F2",
+          "background": "production/homepage-product-videos/image2-backgrounds/flange-02.webp",
+          "products": [
+            { "source": "public/assets/upload/ztovalve/flange-gate-valve.jpg", "sha256": "ab9ecc1ba29616b9ecfaa56c4c38eed3067f2f8a0c2e913d6256605502857ed4", "x": 105, "y": 245, "width": 365, "rotation": -2 },
+            { "source": "public/assets/upload/ztovalve/flange-globe-valve.jpg", "sha256": "74b049796fcb660a912dd140afc8f78c59d4bb2957cac64fd573dc4576f14719", "x": 505, "y": 285, "width": 350, "rotation": 2 }
+          ]
+        },
+        {
+          "id": "F3",
+          "background": "production/homepage-product-videos/image2-backgrounds/flange-03.webp",
+          "products": [
+            { "source": "public/assets/upload/ztovalve/flange-check-valve.jpg", "sha256": "dbbf63efc8fc09d63dace1672723e11bcd0fcff075e3408a85d60984e94ba407", "x": 165, "y": 300, "width": 630, "rotation": 1 }
+          ]
+        },
+        {
+          "id": "F4",
+          "background": "production/homepage-product-videos/image2-backgrounds/flange-04.webp",
+          "products": [
+            { "source": "public/assets/upload/ztovalve/flange-strainer.jpg", "sha256": "dad4469674ea81067836aea77f1e3b2d8868983151eba6318f665624e647a62a", "x": 85, "y": 330, "width": 455, "rotation": -3 },
+            { "source": "public/assets/upload/ztovalve/flange-ball-valve.jpg", "sha256": "3a1c148490b73eb949df1358dbbcbad046face90d9edf6b8168a2ec63bc815ac", "x": 500, "y": 365, "width": 375, "rotation": 2 }
+          ]
+        },
+        {
+          "id": "F5",
+          "background": "production/homepage-product-videos/image2-backgrounds/flange-05.webp",
+          "products": [
+            { "source": "public/assets/upload/ztovalve/flange-gate-valve.jpg", "sha256": "ab9ecc1ba29616b9ecfaa56c4c38eed3067f2f8a0c2e913d6256605502857ed4", "x": 35, "y": 335, "width": 270, "rotation": -4 },
+            { "source": "public/assets/upload/ztovalve/flange-check-valve.jpg", "sha256": "dbbf63efc8fc09d63dace1672723e11bcd0fcff075e3408a85d60984e94ba407", "x": 80, "y": 610, "width": 300, "rotation": -2 },
+            { "source": "public/assets/upload/ztovalve/flange-ball-valve.jpg", "sha256": "3a1c148490b73eb949df1358dbbcbad046face90d9edf6b8168a2ec63bc815ac", "x": 310, "y": 390, "width": 350, "rotation": 0 },
+            { "source": "public/assets/upload/ztovalve/flange-globe-valve.jpg", "sha256": "74b049796fcb660a912dd140afc8f78c59d4bb2957cac64fd573dc4576f14719", "x": 660, "y": 350, "width": 260, "rotation": 4 },
+            { "source": "public/assets/upload/ztovalve/flange-strainer.jpg", "sha256": "dad4469674ea81067836aea77f1e3b2d8868983151eba6318f665624e647a62a", "x": 610, "y": 620, "width": 300, "rotation": 2 }
+          ]
+        }
+      ]
+    },
+    "threaded": {
+      "posterShot": "T1",
+      "shots": [
+        {
+          "id": "T1",
+          "background": "production/homepage-product-videos/image2-backgrounds/threaded-01.webp",
+          "products": [
+            { "source": "public/assets/upload/ztovalve/korean-thread-ball-valve.jpg", "sha256": "1a3b22bcf718591396fcf83b0abef8e9a3239def5646ee46f182876473b02479", "x": 210, "y": 250, "width": 540, "rotation": -2 }
+          ]
+        },
+        {
+          "id": "T2",
+          "background": "production/homepage-product-videos/image2-backgrounds/threaded-02.webp",
+          "products": [
+            { "source": "public/assets/upload/ztovalve/threaded-high-platform-ball-valve.jpg", "sha256": "aa5a37c3905898e72c7015b0542f607f3eb1224ef43191d2ab34e59a1ec2ee5b", "x": 205, "y": 245, "width": 550, "rotation": 2 }
+          ]
+        },
+        {
+          "id": "T3",
+          "background": "production/homepage-product-videos/image2-backgrounds/threaded-03.webp",
+          "products": [
+            { "source": "public/assets/upload/ztovalve/lift-thread-check-valve.jpg", "sha256": "04677a730fbdcab09400c072932e266d14bd3d5bc72270bb28765c9696ee9791", "x": 65, "y": 390, "width": 300, "rotation": -4 },
+            { "source": "public/assets/upload/ztovalve/swing-thread-check-valve.jpg", "sha256": "a28a9f47f6e7be03821bed08de8c2a801f2b69420587ae6c5870ccead0a5774b", "x": 335, "y": 255, "width": 300, "rotation": 0 },
+            { "source": "public/assets/upload/ztovalve/vertical-thread-check-valve.jpg", "sha256": "a864fa91012715f02a1ec33250cd923047bc3999ce6079e47d4ffccbd2ca499a", "x": 600, "y": 405, "width": 300, "rotation": 4 }
+          ]
+        },
+        {
+          "id": "T4",
+          "background": "production/homepage-product-videos/image2-backgrounds/threaded-04.webp",
+          "products": [
+            { "source": "public/assets/upload/ztovalve/thread-gate-valve.jpg", "sha256": "6d4a987b337c292966eb685ae6752980f3ad0e2aae8ea80b1c6dbb9288b4dd43", "x": 110, "y": 245, "width": 365, "rotation": -2 },
+            { "source": "public/assets/upload/ztovalve/american-thread-globe-valve.jpg", "sha256": "c50f2acfa0a5e6ff8978422f7469c261b069e3a797dde72bf48b6b3ab8be0229", "x": 510, "y": 300, "width": 345, "rotation": 2 }
+          ]
+        },
+        {
+          "id": "T5",
+          "background": "production/homepage-product-videos/image2-backgrounds/threaded-05.webp",
+          "products": [
+            { "source": "public/assets/upload/ztovalve/thread-gate-valve.jpg", "sha256": "6d4a987b337c292966eb685ae6752980f3ad0e2aae8ea80b1c6dbb9288b4dd43", "x": 30, "y": 340, "width": 255, "rotation": -4 },
+            { "source": "public/assets/upload/ztovalve/lift-thread-check-valve.jpg", "sha256": "04677a730fbdcab09400c072932e266d14bd3d5bc72270bb28765c9696ee9791", "x": 85, "y": 625, "width": 255, "rotation": -2 },
+            { "source": "public/assets/upload/ztovalve/korean-thread-ball-valve.jpg", "sha256": "1a3b22bcf718591396fcf83b0abef8e9a3239def5646ee46f182876473b02479", "x": 315, "y": 390, "width": 335, "rotation": 0 },
+            { "source": "public/assets/upload/ztovalve/american-thread-globe-valve.jpg", "sha256": "c50f2acfa0a5e6ff8978422f7469c261b069e3a797dde72bf48b6b3ab8be0229", "x": 675, "y": 360, "width": 245, "rotation": 4 },
+            { "source": "public/assets/upload/ztovalve/thread-bottom-valve.jpg", "sha256": "da64f7dd21dcdd7b95168bc9b32a6c9d431b7f621d99f757cf737e86b7689ad4", "x": 615, "y": 625, "width": 285, "rotation": 2 }
+          ]
+        }
+      ]
+    }
+  }
+}

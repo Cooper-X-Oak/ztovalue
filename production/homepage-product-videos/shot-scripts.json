@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "date": "2026-08-10",
+  "durationSeconds": 8,
+  "families": {
+    "flange": {
+      "title": "法兰阀门产品族",
+      "thesis": "一套法兰连接体系，覆盖管线控制的关键位置。",
+      "shots": [
+        {
+          "id": "F1",
+          "name": "接口建立",
+          "purpose": "第一眼建立法兰连接和高完成度金属产品的识别。",
+          "composition": "法兰球阀三分之四视角居中，保留两侧接口轮廓。",
+          "camera": "稳定机位，3% 缓慢推进。",
+          "productAction": "产品保持真实静态，仅由构图推进形成重量感。",
+          "transition": "冷色弧形反光带入直立阀门轮廓。",
+          "desktopMobile": "主体位于中央 60% 安全区。"
+        },
+        {
+          "id": "F2",
+          "name": "启闭与调节",
+          "purpose": "让闸阀与截止阀形成职责不同、体系一致的组合。",
+          "composition": "闸阀与截止阀错位并列，手轮形成高低节奏。",
+          "camera": "从左向右 2% 微移。",
+          "productAction": "不演示虚构开度，不拆解。",
+          "transition": "直立轮廓溶解到横向止回阀。",
+          "desktopMobile": "两件产品均不超出中央 82% 宽度。"
+        },
+        {
+          "id": "F3",
+          "name": "单向守护",
+          "purpose": "突出止回阀独立的管线职责。",
+          "composition": "止回阀横向展开，接口朝向清晰。",
+          "camera": "2% 缓慢横移，保持接口完整。",
+          "productAction": "无内部流向动画，避免推断结构。",
+          "transition": "横向构图接续过滤器斜向轮廓。",
+          "desktopMobile": "主体高度控制在画面 52% 内。"
+        },
+        {
+          "id": "F4",
+          "name": "过滤协同",
+          "purpose": "以过滤器和球阀建立管线前后协同感。",
+          "composition": "过滤器前置、球阀后置，形成明确景深。",
+          "camera": "4% 缓慢推进。",
+          "productAction": "产品保持原始几何和接口方向。",
+          "transition": "双产品轮廓扩展为完整家族。",
+          "desktopMobile": "前后层级在窄屏仍可分辨。"
+        },
+        {
+          "id": "F5",
+          "name": "家族归位",
+          "purpose": "完成产品覆盖认知并自然回到首镜头。",
+          "composition": "球阀居中，闸阀、截止阀、止回阀和过滤器分层环绕。",
+          "camera": "2% 缓慢拉远。",
+          "productAction": "只做稳定阵列，不做爆炸或悬浮。",
+          "transition": "中心球阀与 F1 对位溶解，形成循环。",
+          "desktopMobile": "主产品在中央 50%，辅助产品允许边缘轻裁切。"
+        }
+      ]
+    },
+    "threaded": {
+      "title": "螺纹阀门产品族",
+      "thesis": "紧凑连接，多种控制职责清晰到位。",
+      "shots": [
+        {
+          "id": "T1",
+          "name": "紧凑入口",
+          "purpose": "以螺纹球阀建立紧凑连接的第一印象。",
+          "composition": "球阀三分之四视角居中，手柄形成方向线。",
+          "camera": "3% 缓慢推进。",
+          "productAction": "产品保持静态，不虚构手柄开合。",
+          "transition": "手柄方向延续至高平台产品。",
+          "desktopMobile": "主体位于中央 58% 安全区。"
+        },
+        {
+          "id": "T2",
+          "name": "平台扩展",
+          "purpose": "展示同为球阀但结构形态与安装方式更丰富。",
+          "composition": "高平台球阀居中略偏右，平台轮廓清楚。",
+          "camera": "从右向左 2% 微移。",
+          "productAction": "不增加执行器或未知附件。",
+          "transition": "圆形接口轮廓转入止回阀组合。",
+          "desktopMobile": "顶部平台保留完整呼吸空间。"
+        },
+        {
+          "id": "T3",
+          "name": "三种止回形态",
+          "purpose": "用真实产品组合表达止回产品族的丰富度。",
+          "composition": "升降式、旋启式、立式止回阀形成三角阵列。",
+          "camera": "稳定机位，2% 缓慢拉远。",
+          "productAction": "不演示内部机构，不添加流向箭头。",
+          "transition": "三角阵列收束为直立控制阀。",
+          "desktopMobile": "三件产品均保持可识别轮廓。"
+        },
+        {
+          "id": "T4",
+          "name": "直立控制",
+          "purpose": "以闸阀和截止阀补全启闭与调节形态。",
+          "composition": "闸阀、截止阀一高一低并列。",
+          "camera": "3% 缓慢推进。",
+          "productAction": "不虚构阀杆行程。",
+          "transition": "手轮节奏扩展为全家族排列。",
+          "desktopMobile": "手轮和底部接口均处于安全区。"
+        },
+        {
+          "id": "T5",
+          "name": "紧凑家族",
+          "purpose": "以球阀、止回阀、闸阀、底阀和截止阀完成产品族认知。",
+          "composition": "球阀居中，其他产品按高低和接口方向分层。",
+          "camera": "2% 缓慢拉远。",
+          "productAction": "稳定阵列，不制造生产线或应用场景事实。",
+          "transition": "中心球阀与 T1 对位溶解，形成循环。",
+          "desktopMobile": "中央主产品完整，辅助产品优先保留类别轮廓。"
+        }
+      ]
+    }
+  }
+}

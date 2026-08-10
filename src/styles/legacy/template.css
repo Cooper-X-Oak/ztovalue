@@ -1883,6 +1883,24 @@ h1, h2, h3,
   mix-blend-mode: darken;
 }
 
+.homepage-banner-video-item.video-item .homepage-product-story-video {
+  background: #eef0f1;
+  mix-blend-mode: normal;
+}
+
+.homepage-product-story[data-product-family="flange"] .homepage-product-story-video {
+  background: #151a20;
+}
+
+.homepage-product-story .video-item-controls-play {
+  filter: drop-shadow(0 0.25rem 0.75rem rgba(0, 0, 0, .32));
+}
+
+.homepage-product-story .video-item-controls-play:focus-visible {
+  outline: .125rem solid #2274d7;
+  outline-offset: -.25rem;
+}
+
 .homepage-banner-video-item.video-item .video-item-controls {
   background-color: transparent;
 }

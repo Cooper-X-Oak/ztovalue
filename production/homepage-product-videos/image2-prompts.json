@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "rules": "Generate the environment only. Absolutely no valves, pipes, products, text, letters, numbers, logos, watermarks, UI, people or hands.",
+  "plates": [
+    {
+      "id": "flange-01",
+      "family": "flange",
+      "prompt": "Square premium B2B industrial product photography background, deep graphite studio, broad empty central pedestal, subtle circular architectural shadow echoing a flange without depicting any product, cool silver rim light, restrained dark blue accent, realistic materials, clean negative space, camera at product height, commercial catalogue quality. Environment only; no valves, pipes, products, text, letters, numbers, logos, watermarks, UI, people or hands."
+    },
+    {
+      "id": "flange-02",
+      "family": "flange",
+      "prompt": "Square high-end industrial studio background for two upright metal products, deep charcoal gradient, two soft pools of cool light at different heights, subtle precision-machining grooves in the floor, empty center and lower foreground, understated blue edge light, realistic commercial photography. Environment only; no valves, pipes, products, text, letters, numbers, logos, watermarks, UI, people or hands."
+    },
+    {
+      "id": "flange-03",
+      "family": "flange",
+      "prompt": "Square dark technical photography set for one horizontal stainless industrial component, long empty central platform, controlled silver reflections, graphite walls with very faint concentric geometry, cool blue grazing light, premium minimal B2B advertising, realistic lens and shadows. Environment only; no valves, pipes, products, text, letters, numbers, logos, watermarks, UI, people or hands."
+    },
+    {
+      "id": "flange-04",
+      "family": "flange",
+      "prompt": "Square cinematic industrial product stage with empty foreground and midground for two metal components, deep graphite background, diagonal soft light, subtle brushed steel floor, cool silver and muted blue highlights, precise clean commercial look, no dramatic smoke. Environment only; no valves, pipes, products, text, letters, numbers, logos, watermarks, UI, people or hands."
+    },
+    {
+      "id": "flange-05",
+      "family": "flange",
+      "prompt": "Square premium industrial family portrait background, wide empty stepped pedestal for five products, dark graphite to black gradient, restrained cool silver rim lighting, subtle blue brand accent, balanced symmetrical composition, realistic commercial studio photography, generous central safe zone. Environment only; no valves, pipes, products, text, letters, numbers, logos, watermarks, UI, people or hands."
+    },
+    {
+      "id": "threaded-01",
+      "family": "threaded",
+      "prompt": "Square premium B2B product photography background, warm light gray technical studio, empty central pedestal for one compact metal product, soft daylight and clean shadow, faint precision rings in the floor, restrained steel-blue accent, realistic catalogue quality, generous negative space. Environment only; no valves, pipes, products, text, letters, numbers, logos, watermarks, UI, people or hands."
+    },
+    {
+      "id": "threaded-02",
+      "family": "threaded",
+      "prompt": "Square refined light industrial studio background for one compact metal product with a taller top profile, empty center, warm concrete-gray gradient, crisp softbox highlights, subtle blue edge light, minimal precise engineering mood, photoreal commercial catalogue set. Environment only; no valves, pipes, products, text, letters, numbers, logos, watermarks, UI, people or hands."
+    },
+    {
+      "id": "threaded-03",
+      "family": "threaded",
+      "prompt": "Square clean technical studio background for a three-product arrangement, pale warm gray floor, three subtle pools of light forming a triangle, understated concentric machining lines, soft silver reflections, muted steel-blue accent, realistic premium product advertising. Environment only; no valves, pipes, products, text, letters, numbers, logos, watermarks, UI, people or hands."
+    },
+    {
+      "id": "threaded-04",
+      "family": "threaded",
+      "prompt": "Square high-end light gray industrial photography set for two upright products, empty twin-level pedestal, gentle warm-to-cool gradient, clean directional soft light, restrained steel-blue detail, precise uncluttered B2B commercial aesthetic. Environment only; no valves, pipes, products, text, letters, numbers, logos, watermarks, UI, people or hands."
+    },
+    {
+      "id": "threaded-05",
+      "family": "threaded",
+      "prompt": "Square premium light industrial family portrait background, broad empty stepped platform for several compact products, warm pearl-gray environment, subtle metallic reflections, balanced soft lighting, restrained blue accent, commercial catalogue realism, clear central safe area. Environment only; no valves, pipes, products, text, letters, numbers, logos, watermarks, UI, people or hands."
+    }
+  ]
+}

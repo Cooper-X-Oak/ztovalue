@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "generatedAt": "2026-08-10T10:36:00.000Z",
+  "target": "http://127.0.0.1:4179/ztovalue/index.html",
+  "probes": {
+    "initial_load": {
+      "viewport": "1440x900",
+      "videos": 2,
+      "loadedVideos": 0,
+      "playingVideos": 0,
+      "mp4ResourceEntries": 0,
+      "result": "pass"
+    },
+    "desktop_product_section": {
+      "viewport": "1440x900",
+      "horizontalOverflowPx": 0,
+      "flange": {
+        "loaded": true,
+        "readyState": 4,
+        "playing": true,
+        "width": 624,
+        "height": 522
+      },
+      "threaded": {
+        "loaded": true,
+        "readyState": 4,
+        "playing": false,
+        "width": 624,
+        "height": 522
+      },
+      "playingVideos": 1,
+      "consoleErrors": 0,
+      "result": "pass"
+    },
+    "mobile_product_section": {
+      "viewport": "390x844",
+      "documentWidth": 390,
+      "horizontalOverflowPx": 0,
+      "flangeVideo": {
+        "insideViewport": true,
+        "width": 358,
+        "height": 195,
+        "loaded": true,
+        "playing": true
+      },
+      "threadedVideo": {
+        "insideViewport": true,
+        "loaded": true,
+        "playing": false
+      },
+      "playingVideos": 1,
+      "consoleErrors": 0,
+      "result": "pass"
+    },
+    "reduced_motion": {
+      "mediaQueryMatches": true,
+      "loadedVideosAfterScroll": 0,
+      "playingVideosAfterScroll": 0,
+      "mp4ResourceEntries": 0,
+      "result": "pass"
+    },
+    "save_data_2g": {
+      "saveData": true,
+      "effectiveType": "2g",
+      "loadedVideosAfterScroll": 0,
+      "mp4ResourceEntriesAfterScroll": 0,
+      "manualPlay": {
+        "flangeLoaded": true,
+        "flangePlaying": true,
+        "flangeReadyState": 4,
+        "threadedLoaded": false,
+        "mp4Requests": 1
+      },
+      "result": "pass"
+    },
+    "accessibility": {
+      "selector": "main",
+      "violations": 0,
+      "incomplete": 1,
+      "incompleteReason": "Existing layered SVG title color contrast cannot be computed automatically.",
+      "result": "pass"
+    },
+    "web_vitals": {
+      "viewport": "1440x900",
+      "cls": 0.0004,
+      "fcpMs": 64,
+      "lcpMs": 64,
+      "ttfbMs": 0.9,
+      "heroCssHeightPx": 58,
+      "heroScriptHeightPx": 58,
+      "result": "pass"
+    },
+    "build_checks": {
+      "build": "pass",
+      "copy": "pass",
+      "localization": "pass",
+      "links": "pass: 38 files, 368 references, 0 missing",
+      "assets": "unrelated failure: .scratch/image-2/benefits-globe-valve/zhengtuo-globe-front-20260809-223641-384-b4460607.png"
+    },
+    "media_budget": {
+      "newFinalBytes": 2881126,
+      "legacyBytes": 6754276,
+      "reductionPercent": 57.3,
+      "result": "pass"
+    }
+  }
+}
