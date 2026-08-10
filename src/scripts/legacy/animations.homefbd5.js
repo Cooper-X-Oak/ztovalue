@@ -150,9 +150,9 @@ function initHomeAnimations() {
 
   const goal31HeroSequence = Object.freeze({
     frameCount: 240,
-    fps: 30,
-    durationSeconds: 8,
-    basePath: '/ztovalue/assets/upload/images/zt-hero-fixed-ball-valve/',
+    fps: 15,
+    durationSeconds: 16,
+    basePath: '/ztovalue/assets/upload/images/zt-hero-fixed-ball-valve-v2/',
   });
   let frameCount = goal31HeroSequence.frameCount;
   // let urls = new Array(frameCount).fill().map((o, i) => `/ztovalue/assets/upload/images/frames1/${(i+1).toString().padStart(4, '0')}.webp`);
@@ -166,12 +166,12 @@ function initHomeAnimations() {
 
   const heroSequenceCanvas = document.querySelector('#image-sequence');
   const heroFramesElement = document.querySelector('.hero-frames');
-  if (heroSequenceCanvas && heroSequenceCanvas.dataset.staticSample !== 'true') {
+  const desktopHeroMotion = window.matchMedia('(min-width: 992px)').matches && !reducedMotion;
+  if (heroSequenceCanvas && heroSequenceCanvas.dataset.staticSample !== 'true' && desktopHeroMotion) {
     imageSequence({
       urls, // Array of image URLs
       canvas: "#image-sequence", // <canvas> object to draw images to
       clear: true, // only necessary if your images contain transparency
-      allowReducedMotionScroll: true,
       onUpdate: (index) => {
         heroFramesElement && heroFramesElement.classList.add('is-sequence-ready');
         heroSequenceCanvas.dataset.sequenceFrame = String(index);
@@ -187,6 +187,12 @@ function initHomeAnimations() {
         // markers: true,
       }
     });
+  } else if (heroSequenceCanvas) {
+    heroSequenceCanvas.dataset.sequenceDisabled = reducedMotion ? 'reduced-motion' : 'mobile';
+    if (reducedMotion) {
+      heroSequenceCanvas.dataset.reducedMotion = 'true';
+      heroFramesElement && heroFramesElement.classList.add('is-reduced-motion');
+    }
   }
 
 

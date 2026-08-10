@@ -1,0 +1,47 @@
+{
+  "schema": "ztovalve-hero-web-package/v1",
+  "frameCount": 240,
+  "fps": 15,
+  "durationSeconds": 16,
+  "sequence": {
+    "basePath": "/ztovalue/assets/upload/images/zt-hero-fixed-ball-valve-v2/",
+    "pattern": "%04d.avif",
+    "width": 1920,
+    "height": 1080,
+    "hasAlpha": true,
+    "count": 240,
+    "totalBytes": 7895979,
+    "approvedHoldRanges": [[1, 32], [105, 120], [228, 240]]
+  },
+  "posters": {
+    "desktop": "/ztovalue/assets/hero/ztovalve-hero-poster-desktop.avif",
+    "desktopFallback": "/ztovalue/assets/hero/ztovalve-hero-poster-desktop.png",
+    "mobile4x3": "/ztovalue/assets/hero/ztovalve-hero-poster-mobile-4x3.avif",
+    "mobile4x3Fallback": "/ztovalue/assets/hero/ztovalve-hero-poster-mobile-4x3.png"
+  },
+  "video": {
+    "h264": {
+      "path": "/ztovalue/assets/hero/ztovalve-hero-240-short-gop.mp4",
+      "width": 1920,
+      "height": 1080,
+      "fps": 15,
+      "frames": 240,
+      "durationSeconds": 16,
+      "gopFrames": 15,
+      "background": "#F4F4F4"
+    },
+    "vp9Alpha": {
+      "path": "/ztovalue/assets/hero/ztovalve-hero-240-alpha.webm",
+      "width": 1920,
+      "height": 1080,
+      "fps": 15,
+      "durationSeconds": 16,
+      "alphaMode": true
+    }
+  },
+  "responsive": {
+    "desktopMotionMinWidth": 992,
+    "mobile": "static 4:3 poster",
+    "reducedMotion": "static poster"
+  }
+}

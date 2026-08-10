@@ -37,7 +37,8 @@ function walkFiles(directory) {
   return files;
 }
 
-const heroDir = path.join(root, 'public', 'assets', 'upload', 'images', 'zt-hero-fixed-ball-valve');
+const heroSequencePath = path.join('public', 'assets', 'upload', 'images', 'zt-hero-fixed-ball-valve-v2');
+const heroDir = path.join(root, heroSequencePath);
 const heroFrames = fs.readdirSync(heroDir).filter((name) => name.endsWith('.avif')).sort();
 if (heroFrames.length !== 240) {
   fail(`Expected 240 hero frames, found ${heroFrames.length}`);
@@ -46,12 +47,17 @@ if (heroFrames.length !== 240) {
 for (let frame = 1; frame <= 240; frame += 1) {
   const expected = `${String(frame).padStart(4, '0')}.avif`;
   if (heroFrames[frame - 1] !== expected) fail(`Missing hero frame ${expected}`);
-  requireFile(path.join('public', 'assets', 'upload', 'images', 'zt-hero-fixed-ball-valve', expected));
+  requireFile(path.join(heroSequencePath, expected));
 }
 
 requireFile('public/assets/hero/fixed-ball-valve-mobile-fallback.png');
 requireFile('public/assets/hero/ztovalve-hero-poster-desktop.png');
 requireFile('public/assets/hero/ztovalve-hero-poster-mobile-4x3.png');
+requireFile('public/assets/hero/ztovalve-hero-poster-desktop.avif');
+requireFile('public/assets/hero/ztovalve-hero-poster-mobile-4x3.avif');
+requireFile('public/assets/hero/ztovalve-hero-240-short-gop.mp4');
+requireFile('public/assets/hero/ztovalve-hero-240-alpha.webm');
+requireFile('public/assets/hero/ztovalve-hero-240-asset-manifest.json');
 requireFile('public/assets/upload/iblock/7b2/1lomd3e7eftm83ocnj3iyqy2978cz7to.glb');
 requireFile('public/assets/upload/iblock/4da/0q73zvtq6ngmvx87pgsco61m30gd9q2r.glb');
 requireFile('src/styles/legacy/template.css');
