@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-08-09",
+  "updatedAt": "2026-08-10",
   "project": "ZTOVALVE website content and visual optimization",
   "authorityOrder": [
     "current confirmed contact information",
@@ -56,7 +56,7 @@
       "page": "home",
       "source": "src/pages/index.html",
       "contentStatus": "localized but still broad",
-      "visualStatus": "240-frame Hero is authoritative; the benefits scan now uses a direct-reference gpt-image-2 pair based on the original ROKE photo/section language and a local Zhengtuo forged flanged globe-valve reference; the first flange and threaded banners use reviewed image-2 category illustrations, while several supporting media files remain historical",
+      "visualStatus": "240-frame Hero is authoritative; the benefits scan uses a direct-reference gpt-image-2 pair based on the original ROKE photo/section language and a local Zhengtuo forged flanged globe-valve reference, with a measured CSS affine correction that aligns the engineering section to the product photo during scanning; the first flange and threaded banners use reviewed image-2 category illustrations, while several supporting media files remain historical",
       "priority": "P0",
       "gaps": [
         "some remaining category visuals are not yet traceable to the current image-2 workflow",

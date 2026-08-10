@@ -76,6 +76,25 @@
     },
     "outlineProfileMae": 0.04685112115303541
   },
+  "runtimeAlignment": {
+    "method": "css-affine-correction",
+    "target": "engineering section background",
+    "transformOrigin": "top left",
+    "scale": {
+      "x": 1.0472103004291846,
+      "y": 0.9991582491582491
+    },
+    "translationPercent": {
+      "x": 1.6287218347639483,
+      "y": 0.15867787606918052
+    },
+    "expectedOuterBoundsDelta": {
+      "width": 0,
+      "height": 0,
+      "centerX": 0,
+      "centerY": 0
+    }
+  },
   "checks": {
     "matchingScale": true,
     "matchingCenter": true,

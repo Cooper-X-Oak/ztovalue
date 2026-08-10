@@ -1473,19 +1473,29 @@ h1, h2, h3,
 .section-benefits-image-wrapper {
   aspect-ratio: 424 / 1067;
   position: relative;
+  overflow: hidden;
   /* padding-top: 28%; */
   padding-top: 0;
-  background-repeat: no-repeat;
-  background-position: top 0px center;
   background-color: #FFFFFF;
-  background-image: url('/ztovalue/assets/upload/ztovalve/generated/benefits-complex-globe-section-v2.avif');
-  background-size: cover;
   pointer-events: none;
+}
+
+.section-benefits-image-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/ztovalue/assets/upload/ztovalve/generated/benefits-complex-globe-section-v2.avif');
+  background-repeat: no-repeat;
+  background-position: top left;
+  background-size: 100% 100%;
+  transform-origin: top left;
+  transform: translate3d(1.62872%, 0.15868%, 0) scale3d(1.04721, 0.99916, 1);
 }
 
 /* height: 31.25%; */
 .section-benefits-image-scanner-wrapper {
   position: sticky;
+  z-index: 1;
   top: 25%;
   width: 100%;
   height: 30%;
