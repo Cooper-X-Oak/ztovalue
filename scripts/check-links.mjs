@@ -39,17 +39,29 @@ for (const file of files) {
 }
 
 const missing = [];
+const malformed = [];
 for (const url of references) {
-  const relative = decodeURIComponent(url.replace(prefix, ''));
+  let relative;
+  try {
+    relative = decodeURIComponent(url.slice(prefix.length));
+  } catch {
+    malformed.push(url);
+    continue;
+  }
   const target = path.join(root, relative);
   if (!fs.existsSync(target)) missing.push(url);
 }
 
-if (missing.length > 0) {
-  console.error(JSON.stringify({ scannedFiles: files.length, references: references.size, missing }, null, 2));
+if (missing.length > 0 || malformed.length > 0) {
+  console.error(JSON.stringify({
+    scannedFiles: files.length,
+    references: references.size,
+    malformed,
+    missing
+  }, null, 2));
   process.exit(1);
 }
 
 console.log(
-  JSON.stringify({ scannedFiles: files.length, references: references.size, missing }, null, 2)
+  JSON.stringify({ scannedFiles: files.length, references: references.size, malformed, missing }, null, 2)
 );

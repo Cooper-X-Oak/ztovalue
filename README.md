@@ -39,12 +39,30 @@ http://127.0.0.1:4179/ztovalue/
 
 ## Deployment
 
-The `main` branch keeps the structured source. The built site is published from
-the `gh-pages` branch to:
+Cloudflare Pages is the primary deployment target. Connect the GitHub repository
+and use these build settings:
 
 ```text
-https://cooper-x-oak.github.io/ztovalue/
+Production branch: main
+Framework preset: None
+Build command: npm run build:cloudflare
+Build output directory: dist
+Root directory: /
+Node.js version: 22
+Custom domain: demo.astsoso.com
 ```
+
+The Cloudflare build rewrites the GitHub project prefix to the domain root, then
+checks internal links and the Cloudflare Pages Free limits before deployment.
+Run the same build locally with:
+
+```bash
+npm run build:cloudflare
+npm run preview:cloudflare
+```
+
+The existing `npm run build` command remains compatible with the legacy GitHub
+Pages URL at `https://cooper-x-oak.github.io/ztovalue/` during migration.
 
 ## Localization Sources
 
