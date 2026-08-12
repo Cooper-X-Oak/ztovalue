@@ -7,6 +7,10 @@ const maxFileBytes = 25 * 1024 * 1024;
 const textExtensions = new Set(['.css', '.html', '.js', '.json', '.webmanifest', '.xml']);
 const files = [];
 const staleBasePathFiles = [];
+const forbiddenOutputPaths = [
+  'roked/8.html',
+  'assets/upload/images/zt-hero-fixed-ball-valve'
+];
 
 function walk(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -51,10 +55,18 @@ const result = {
   largestFileBytes: largest?.bytes ?? 0,
   maxFileBytes,
   staleBasePathFiles,
-  oversized
+  oversized,
+  forbiddenOutputPaths: forbiddenOutputPaths.filter((relativePath) =>
+    fs.existsSync(path.join(root, ...relativePath.split('/')))
+  )
 };
 
-if (files.length > maxFiles || staleBasePathFiles.length || oversized.length) {
+if (
+  files.length > maxFiles ||
+  staleBasePathFiles.length ||
+  oversized.length ||
+  result.forbiddenOutputPaths.length
+) {
   console.error(JSON.stringify(result, null, 2));
   process.exit(1);
 }

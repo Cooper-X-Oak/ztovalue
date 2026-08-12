@@ -25,9 +25,6 @@ function walkFiles(directory) {
 
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
     const fullPath = path.join(directory, entry.name);
-    if (entry.name === '.git' || entry.name === 'node_modules' || entry.name === 'dist') {
-      continue;
-    }
     if (entry.isDirectory()) {
       files.push(...walkFiles(fullPath));
     } else {
@@ -88,14 +85,14 @@ for (const asset of [
 }
 
 const forbiddenParts = [
-  `${path.sep}.scratch${path.sep}`,
   `${path.sep}docs${path.sep}engineering${path.sep}`,
   `${path.sep}v3-blender-preview-entry${path.sep}`,
   `${path.sep}v3-closeup-asset-inspection${path.sep}`,
   `${path.sep}v3-low-cost-preview-bundle${path.sep}`
 ];
 
-for (const file of walkFiles(root)) {
+const deliveryRoots = [path.join(root, 'src'), path.join(root, 'public')];
+for (const file of deliveryRoots.flatMap(walkFiles)) {
   const stat = fs.statSync(file);
   if (stat.size === 0 && !file.endsWith(`${path.sep}.nojekyll`)) {
     fail(`Zero-byte file found: ${path.relative(root, file)}`);
@@ -108,4 +105,4 @@ for (const file of walkFiles(root)) {
   }
 }
 
-console.log('Asset check OK: pages, legacy modules, hero frames, GLB files, and size limits pass.');
+console.log('Asset check OK: delivery source, pages, hero frames, GLB files, and size limits pass.');

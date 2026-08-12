@@ -1,7 +1,17 @@
 import { spawnSync } from 'node:child_process';
-import { copyFile, mkdir, mkdtemp, readdir, rm } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import {
+  access,
+  copyFile,
+  mkdir,
+  mkdtemp,
+  readFile,
+  readdir,
+  rename,
+  rm,
+  stat,
+  writeFile
+} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,23 +19,61 @@ import sharp from 'sharp';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(scriptDir, '..');
-const sourceDir = path.resolve(process.argv[2] || path.join(root, '..', 'biprender', 'keyshot_assembly_animation'));
-const outputDir = path.resolve(
-  process.argv[3] || path.join(root, 'public', 'assets', 'upload', 'images', 'zt-hero-fixed-ball-valve')
+const controllerDir = path.resolve(root, '..', 'biprender', 'keyshot_professional_controller');
+const sourceDir = path.resolve(
+  process.argv[2] || process.env.ZTOVALVE_KEYSHOT_FINAL_DIR ||
+  path.join(controllerDir, 'output', 'keyshot_commercial_v4_final')
 );
+const sourceManifest = path.resolve(
+  process.env.ZTOVALVE_KEYSHOT_FINAL_MANIFEST ||
+  path.join(controllerDir, 'render_manifest_commercial_v4_final.json')
+);
+const publicDir = path.join(root, 'public');
+const heroDir = path.join(publicDir, 'assets', 'hero');
+const sequenceName = 'zt-hero-fixed-ball-valve-keyshot-v4';
+const sequenceDir = path.join(publicDir, 'assets', 'upload', 'images', sequenceName);
+const webBasePath = `/ztovalue/assets/upload/images/${sequenceName}/`;
 const frameCount = 240;
-const canvasWidth = 1920;
-const canvasHeight = 1080;
-const sourcePattern = path.join(sourceDir, 'anim_frame_%04d.png');
-const workDir = await mkdtemp(path.join(os.tmpdir(), 'zt-hero-sequence-'));
-const interpolatedDir = path.join(workDir, 'interpolated');
-const encodedDir = path.join(workDir, 'encoded');
+const fps = 15;
+const width = 1920;
+const height = 1080;
+const avifQuality = 58;
+const workDir = await mkdtemp(path.join(os.tmpdir(), 'ztovalve-keyshot-v4-'));
+const stagedSequence = path.join(workDir, sequenceName);
+const stagedHero = path.join(workDir, 'hero');
+
+const outputNames = {
+  desktopPng: 'ztovalve-hero-keyshot-v4-poster-desktop.png',
+  desktopAvif: 'ztovalve-hero-keyshot-v4-poster-desktop.avif',
+  mobilePng: 'ztovalve-hero-keyshot-v4-poster-mobile-4x3.png',
+  mobileAvif: 'ztovalve-hero-keyshot-v4-poster-mobile-4x3.avif',
+  h264: 'ztovalve-hero-keyshot-v4-short-gop.mp4',
+  vp9Alpha: 'ztovalve-hero-keyshot-v4-alpha.webm',
+  manifest: 'ztovalve-hero-keyshot-v4-asset-manifest.json'
+};
+
+const sourceFrame = (frame) => path.join(sourceDir, `frame_${String(frame).padStart(4, '0')}.png`);
+const outputFrame = (frame) => path.join(stagedSequence, `${String(frame + 1).padStart(4, '0')}.avif`);
 
 function run(command, args) {
   const result = spawnSync(command, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
   if (result.status !== 0) {
     throw new Error(`${command} failed\n${result.stdout || ''}\n${result.stderr || ''}`.trim());
   }
+  return result.stdout;
+}
+
+async function exists(filePath) {
+  try {
+    await access(filePath);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function sha256(filePath) {
+  return createHash('sha256').update(await readFile(filePath)).digest('hex').toUpperCase();
 }
 
 async function mapLimit(items, limit, callback) {
@@ -38,106 +86,209 @@ async function mapLimit(items, limit, callback) {
   }));
 }
 
-async function sha256(filePath) {
-  return createHash('sha256').update(await readFile(filePath)).digest('hex');
+function readProbe(filePath) {
+  return JSON.parse(run('ffprobe', [
+    '-v', 'error',
+    '-count_frames',
+    '-select_streams', 'v:0',
+    '-show_entries', 'stream=codec_name,width,height,r_frame_rate,nb_read_frames:stream_tags=alpha_mode',
+    '-of', 'json',
+    filePath
+  ])).streams?.[0];
+}
+
+async function validateRenderManifest(frames) {
+  if (!(await exists(sourceManifest))) {
+    throw new Error(`Final KeyShot manifest is missing: ${sourceManifest}`);
+  }
+  const manifest = JSON.parse((await readFile(sourceManifest, 'utf8')).replace(/^\uFEFF/, ''));
+  if (manifest.status !== 'complete' || manifest.mode !== 'final') {
+    throw new Error('Final KeyShot manifest must have status=complete and mode=final');
+  }
+  if (manifest.selectedFrameCount !== frameCount || manifest.frames?.length !== frameCount) {
+    throw new Error(`Final KeyShot manifest must contain ${frameCount} completed frame entries`);
+  }
+  const render = manifest.render || manifest.controls?.render || {};
+  if (render.width !== width || render.height !== height || render.alphaChannel !== true || render.imageFormat !== 'png') {
+    throw new Error('Final KeyShot manifest is not 1920x1080 transparent PNG output');
+  }
+  for (let frame = 0; frame < frameCount; frame += 1) {
+    const entry = manifest.frames[frame];
+    const expectedPath = path.resolve(frames[frame]);
+    if (entry.frame !== frame || entry.rendered !== true || path.resolve(entry.path) !== expectedPath) {
+      throw new Error(`Final KeyShot manifest entry ${frame} does not match ${expectedPath}`);
+    }
+    if ((await sha256(expectedPath)) !== String(entry.sha256 || '').toUpperCase()) {
+      throw new Error(`Final KeyShot manifest hash mismatch at frame ${frame}`);
+    }
+  }
+  return manifest;
+}
+
+async function validatePngFrames(frames) {
+  const inputNames = (await readdir(sourceDir)).filter((name) => /^frame_\d{4}\.png$/i.test(name)).sort();
+  if (inputNames.length !== frameCount) {
+    throw new Error(`Expected exactly ${frameCount} final KeyShot PNG frames, found ${inputNames.length}`);
+  }
+  let transparentFrames = 0;
+  for (let frame = 0; frame < frameCount; frame += 1) {
+    const filePath = frames[frame];
+    const expectedName = `frame_${String(frame).padStart(4, '0')}.png`;
+    if (inputNames[frame] !== expectedName) throw new Error(`Missing final KeyShot frame ${expectedName}`);
+    const metadata = await sharp(filePath).metadata();
+    if (metadata.format !== 'png' || metadata.width !== width || metadata.height !== height || !metadata.hasAlpha) {
+      throw new Error(`${expectedName} is not a ${width}x${height} PNG with an alpha channel`);
+    }
+    const alpha = await sharp(filePath).extractChannel('alpha').stats();
+    const channel = alpha.channels[0];
+    if (channel.min >= 255 || channel.max <= 0) {
+      throw new Error(`${expectedName} does not contain usable transparent and visible pixels`);
+    }
+    transparentFrames += 1;
+  }
+  return transparentFrames;
+}
+
+async function publishFile(stagedPath, destinationPath) {
+  const temporaryPath = `${destinationPath}.${process.pid}.tmp`;
+  await copyFile(stagedPath, temporaryPath);
+  await rename(temporaryPath, destinationPath);
 }
 
 try {
-  await mkdir(interpolatedDir, { recursive: true });
-  await mkdir(encodedDir, { recursive: true });
-
-  run('ffmpeg', [
-    '-y',
-    '-hide_banner',
-    '-loglevel', 'warning',
-    '-framerate', '3600/239',
-    '-start_number', '0',
-    '-i', sourcePattern,
-    '-filter_complex',
-    '[0:v]tpad=stop_mode=clone:stop_duration=0.2,format=rgba,split=2[c0][a0];' +
-      '[c0]format=yuv444p,minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1[c1];' +
-      '[a0]alphaextract,format=gray,minterpolate=fps=60:mi_mode=blend[a1];' +
-      '[c1][a1]alphamerge,format=rgba[out]',
-    '-map', '[out]',
-    '-frames:v', String(frameCount),
-    path.join(interpolatedDir, '%04d.png')
-  ]);
-
-  const interpolated = (await readdir(interpolatedDir))
-    .filter((name) => /^\d{4}\.png$/.test(name))
-    .sort();
-  if (interpolated.length !== frameCount) {
-    throw new Error(`Expected ${frameCount} interpolated frames, found ${interpolated.length}`);
+  await mkdir(stagedSequence, { recursive: true });
+  await mkdir(stagedHero, { recursive: true });
+  if (await exists(sequenceDir)) {
+    throw new Error(`Refusing to overwrite existing versioned sequence: ${sequenceDir}`);
   }
 
-  await mapLimit(interpolated, 4, async (name, index) => {
-    const progress = index / (frameCount - 1);
-    const maxWidth = Math.round(canvasWidth * (0.50 + 0.06 * progress));
-    const maxHeight = Math.round(canvasHeight * (0.62 + 0.10 * progress));
-    const trimmed = await sharp(path.join(interpolatedDir, name))
-      .trim({ background: { r: 0, g: 0, b: 0, alpha: 0 }, threshold: 12, margin: 24 })
-      .png()
-      .toBuffer({ resolveWithObject: true });
-    const scale = Math.min(maxWidth / trimmed.info.width, maxHeight / trimmed.info.height);
-    const width = Math.max(1, Math.round(trimmed.info.width * scale));
-    const height = Math.max(1, Math.round(trimmed.info.height * scale));
-    const content = await sharp(trimmed.data)
-      .resize(width, height, { fit: 'fill', kernel: sharp.kernel.lanczos3 })
-      .png()
-      .toBuffer();
-    const outputName = `${String(index + 1).padStart(4, '0')}.avif`;
+  const frames = Array.from({ length: frameCount }, (_, frame) => sourceFrame(frame));
+  for (const frame of frames) {
+    if (!(await exists(frame))) throw new Error(`Missing final KeyShot frame: ${frame}`);
+  }
+  const renderManifest = await validateRenderManifest(frames);
+  const transparentFrames = await validatePngFrames(frames);
 
-    await sharp({
-      create: {
-        width: canvasWidth,
-        height: canvasHeight,
-        channels: 4,
-        background: { r: 0, g: 0, b: 0, alpha: 0 }
-      }
-    })
-      .composite([{
-        input: content,
-        left: Math.round((canvasWidth - width) / 2),
-        top: Math.round((canvasHeight - height) / 2)
-      }])
-      .avif({ quality: 50, effort: 6, chromaSubsampling: '4:4:4', bitdepth: 8 })
-      .toFile(path.join(encodedDir, outputName));
+  await mapLimit(frames, 2, async (filePath, frame) => {
+    await sharp(filePath, { sequentialRead: true })
+      .avif({ quality: avifQuality, effort: 6, chromaSubsampling: '4:4:4', bitdepth: 8 })
+      .toFile(outputFrame(frame));
   });
 
-  const encoded = (await readdir(encodedDir)).filter((name) => /^\d{4}\.avif$/.test(name)).sort();
-  if (encoded.length !== frameCount) {
-    throw new Error(`Expected ${frameCount} encoded frames, found ${encoded.length}`);
-  }
-
+  const encodedNames = (await readdir(stagedSequence)).filter((name) => /^\d{4}\.avif$/i.test(name)).sort();
+  if (encodedNames.length !== frameCount) throw new Error(`Expected ${frameCount} AVIF frames, found ${encodedNames.length}`);
   let totalBytes = 0;
-  const hashes = new Set();
-  for (const name of encoded) {
-    const filePath = path.join(encodedDir, name);
+  const uniqueHashes = new Set();
+  for (const name of encodedNames) {
+    const filePath = path.join(stagedSequence, name);
     const metadata = await sharp(filePath).metadata();
-    if (metadata.width !== canvasWidth || metadata.height !== canvasHeight || !metadata.hasAlpha) {
-      throw new Error(`${name} is not a ${canvasWidth}x${canvasHeight} AVIF with alpha`);
+    if (metadata.width !== width || metadata.height !== height || !metadata.hasAlpha) {
+      throw new Error(`${name} is not a ${width}x${height} AVIF with alpha`);
     }
-    const data = await readFile(filePath);
-    totalBytes += data.length;
-    hashes.add(await sha256(filePath));
-  }
-  if (hashes.size !== frameCount) {
-    throw new Error(`Expected ${frameCount} unique frames, found ${hashes.size}`);
+    totalBytes += (await stat(filePath)).size;
+    uniqueHashes.add(await sha256(filePath));
   }
 
-  await mkdir(outputDir, { recursive: true });
-  for (const name of encoded) {
-    await copyFile(path.join(encodedDir, name), path.join(outputDir, name));
+  const finalFrame = frames.at(-1);
+  const desktopPng = path.join(stagedHero, outputNames.desktopPng);
+  const desktopAvif = path.join(stagedHero, outputNames.desktopAvif);
+  const mobilePng = path.join(stagedHero, outputNames.mobilePng);
+  const mobileAvif = path.join(stagedHero, outputNames.mobileAvif);
+  await copyFile(finalFrame, desktopPng);
+  await sharp(finalFrame).avif({ quality: 70, effort: 6, chromaSubsampling: '4:4:4' }).toFile(desktopAvif);
+  const mobileBuffer = await sharp(finalFrame)
+    .resize(1440, 1080, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .png()
+    .toBuffer();
+  await writeFile(mobilePng, mobileBuffer);
+  await sharp(mobileBuffer).avif({ quality: 70, effort: 6, chromaSubsampling: '4:4:4' }).toFile(mobileAvif);
+
+  const h264Path = path.join(stagedHero, outputNames.h264);
+  run('ffmpeg', [
+    '-y', '-hide_banner', '-loglevel', 'warning',
+    '-framerate', String(fps), '-start_number', '0', '-i', path.join(sourceDir, 'frame_%04d.png'),
+    '-f', 'lavfi', '-i', `color=c=#F4F4F4:s=${width}x${height}:r=${fps}`,
+    '-filter_complex', '[1:v][0:v]overlay=shortest=1:format=auto,format=yuv420p[v]',
+    '-map', '[v]', '-frames:v', String(frameCount),
+    '-c:v', 'libx264', '-preset', 'slow', '-crf', '18',
+    '-g', String(fps), '-keyint_min', String(fps), '-sc_threshold', '0',
+    '-movflags', '+faststart', h264Path
+  ]);
+
+  const vp9Path = path.join(stagedHero, outputNames.vp9Alpha);
+  run('ffmpeg', [
+    '-y', '-hide_banner', '-loglevel', 'warning',
+    '-framerate', String(fps), '-start_number', '0', '-i', path.join(sourceDir, 'frame_%04d.png'),
+    '-frames:v', String(frameCount), '-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', '28',
+    '-pix_fmt', 'yuva420p', '-auto-alt-ref', '0', '-g', String(fps), vp9Path
+  ]);
+
+  const h264Probe = readProbe(h264Path);
+  const vp9Probe = readProbe(vp9Path);
+  for (const [label, probe, codec] of [['H.264', h264Probe, 'h264'], ['VP9', vp9Probe, 'vp9']]) {
+    if (!probe || probe.codec_name !== codec || probe.width !== width || probe.height !== height || Number(probe.nb_read_frames) !== frameCount) {
+      throw new Error(`${label} probe did not confirm ${frameCount} ${width}x${height} frames`);
+    }
+  }
+
+  const packageManifest = {
+    schema: 'ztovalve-hero-web-package/v2',
+    source: {
+      renderer: 'KeyShot',
+      keyshotVersion: renderManifest.keyshotVersion,
+      renderManifest: sourceManifest.replaceAll('\\', '/'),
+      renderManifestSha256: await sha256(sourceManifest),
+      controlsSha256: renderManifest.controlsSha256 || null,
+      rigSha256: renderManifest.rigSha256 || null,
+      sourceBipSha256: renderManifest.sourceBipSha256 || null
+    },
+    frameCount,
+    fps,
+    durationSeconds: frameCount / fps,
+    sequence: {
+      basePath: webBasePath,
+      pattern: '%04d.avif',
+      width,
+      height,
+      hasAlpha: true,
+      count: frameCount,
+      transparentFrames,
+      uniqueFrames: uniqueHashes.size,
+      totalBytes,
+      compositionPolicy: 'direct encode only; no trim, resize, interpolation, or per-frame reframing',
+      approvedHoldRanges: [[1, 33], [113, 122], [229, 240]]
+    },
+    posters: {
+      desktop: `/ztovalue/assets/hero/${outputNames.desktopAvif}`,
+      desktopFallback: `/ztovalue/assets/hero/${outputNames.desktopPng}`,
+      mobile4x3: `/ztovalue/assets/hero/${outputNames.mobileAvif}`,
+      mobile4x3Fallback: `/ztovalue/assets/hero/${outputNames.mobilePng}`
+    },
+    video: {
+      h264: { path: `/ztovalue/assets/hero/${outputNames.h264}`, width, height, fps, frames: frameCount, gopFrames: fps, background: '#F4F4F4' },
+      vp9Alpha: { path: `/ztovalue/assets/hero/${outputNames.vp9Alpha}`, width, height, fps, frames: frameCount, alphaMode: true }
+    },
+    responsive: { desktopMotionMinWidth: 992, mobile: 'static 4:3 poster', reducedMotion: 'static poster' },
+    promotionStatus: 'staged-not-active'
+  };
+  const stagedManifest = path.join(stagedHero, outputNames.manifest);
+  await writeFile(stagedManifest, `${JSON.stringify(packageManifest, null, 2)}\n`, 'utf8');
+
+  await mkdir(path.dirname(sequenceDir), { recursive: true });
+  await mkdir(heroDir, { recursive: true });
+  await rename(stagedSequence, sequenceDir);
+  for (const name of Object.values(outputNames)) {
+    await publishFile(path.join(stagedHero, name), path.join(heroDir, name));
   }
 
   console.log(JSON.stringify({
+    status: 'staged-not-active',
     sourceDir,
-    outputDir,
+    sequenceDir,
+    manifest: path.join(heroDir, outputNames.manifest),
     frameCount,
-    uniqueFrames: hashes.size,
-    width: canvasWidth,
-    height: canvasHeight,
-    hasAlpha: true,
+    transparentFrames,
+    uniqueFrames: uniqueHashes.size,
     totalBytes
   }, null, 2));
 } finally {

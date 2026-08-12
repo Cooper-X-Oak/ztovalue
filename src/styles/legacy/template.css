@@ -2410,7 +2410,7 @@ max-height: 100vh; */
 /* font-weight: 400; */
 .hero-info-description {
   font-size: 1.125rem;
-  color: var(--brand-dark-gray-secondary);
+  color: var(--brand-dark-gray-primary);
   line-height: 1.2;
 }
 

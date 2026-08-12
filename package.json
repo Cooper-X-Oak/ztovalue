@@ -7,6 +7,7 @@
     "build": "node scripts/build-site.mjs",
     "build:cloudflare": "node scripts/build-cloudflare-pages.mjs",
     "build:hero-sequence": "node scripts/build-hero-sequence.mjs",
+    "check:hero-alpha": "node scripts/validate-keyshot-alpha-canary.mjs",
     "localize": "node scripts/localize-site.mjs",
     "check:assets": "node scripts/check-assets.mjs",
     "check:copy": "node scripts/check-brand-copy.mjs",

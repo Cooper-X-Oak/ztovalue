@@ -9,6 +9,12 @@ const stylesRoot = path.join(root, 'src', 'styles', 'legacy');
 const scriptsRoot = path.join(root, 'src', 'scripts', 'legacy');
 const sourceBasePath = '/ztovalue/';
 const textExtensions = new Set(['.css', '.html', '.js', '.json', '.webmanifest', '.xml']);
+const excludedPublicPaths = new Set([
+  'assets/upload/images/zt-hero-fixed-ball-valve'
+]);
+const excludedPagePaths = new Set([
+  'roked/8.html'
+]);
 
 function readOption(name) {
   const inline = process.argv.find((argument) => argument.startsWith(`${name}=`));
@@ -37,16 +43,20 @@ function assertInside(parent, child) {
   }
 }
 
-function copyDirectory(source, destination) {
+function copyDirectory(source, destination, relativeRoot = '') {
   if (!fs.existsSync(source)) return;
   fs.mkdirSync(destination, { recursive: true });
 
   for (const entry of fs.readdirSync(source, { withFileTypes: true })) {
     const from = path.join(source, entry.name);
     const to = path.join(destination, entry.name);
+    const relativePath = path.posix.join(relativeRoot.replaceAll('\\', '/'), entry.name);
+    if (source === publicRoot || from.startsWith(`${publicRoot}${path.sep}`)) {
+      if (excludedPublicPaths.has(relativePath)) continue;
+    }
 
     if (entry.isDirectory()) {
-      copyDirectory(from, to);
+      copyDirectory(from, to, relativePath);
       continue;
     }
 
@@ -54,19 +64,21 @@ function copyDirectory(source, destination) {
   }
 }
 
-function copyPages(source, destination) {
+function copyPages(source, destination, relativeRoot = '') {
   fs.mkdirSync(destination, { recursive: true });
 
   for (const entry of fs.readdirSync(source, { withFileTypes: true })) {
     const from = path.join(source, entry.name);
     const to = path.join(destination, entry.name);
+    const relativePath = path.posix.join(relativeRoot.replaceAll('\\', '/'), entry.name);
 
     if (entry.isDirectory()) {
-      copyPages(from, to);
+      copyPages(from, to, relativePath);
       continue;
     }
 
     if (!entry.name.endsWith('.html')) continue;
+    if (excludedPagePaths.has(relativePath)) continue;
     fs.copyFileSync(from, to);
   }
 }
