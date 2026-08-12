@@ -280,7 +280,9 @@ Fancybox.bind('[data-fancybox]', {
       });
     });
     $('input[placeholder], textarea[placeholder]').each(function () {
-      if (!$(this).attr('aria-label')) {
+      const id = $(this).attr('id');
+      const hasVisibleLabel = id && $('label[for="' + id + '"]').length > 0;
+      if (!$(this).attr('aria-label') && !hasVisibleLabel) {
         $(this).attr('aria-label', $(this).attr('placeholder'));
       }
     });
@@ -604,16 +606,21 @@ Fancybox.bind('[data-fancybox]', {
       let isValidated = true;
 
       form.find('.form-field-wrapper').removeClass('has-error');
+      form.find('[form-required]').attr('aria-invalid', 'false');
 
       form.find('[form-required]').each(function () {
         let item = $(this);
         if (!item.val()) {
           item.parents('.form-field-wrapper').addClass('has-error');
+          item.attr('aria-invalid', 'true');
           isValidated = false;
         }
       });
 
-      if (!isValidated) return false;
+      if (!isValidated) {
+        form.find('[aria-invalid="true"]').first().trigger('focus');
+        return false;
+      }
       openInquiryEmail('正拓阀门产品询价', [
         ['姓名', form.find('#RequestModalAuthor').val()],
         ['电话', form.find('#RequestModalPhone').val()],
@@ -679,11 +686,13 @@ Fancybox.bind('[data-fancybox]', {
       let isValidated = true;
 
       form.find('.form-field-wrapper').removeClass('has-error');
+      form.find('[form-required]').attr('aria-invalid', 'false');
 
       form.find('[form-required]').each(function () {
         let item = $(this);
         if (!item.val()) {
           item.parents('.form-field-wrapper').addClass('has-error');
+          item.attr('aria-invalid', 'true');
           isValidated = false;
         }
       });
@@ -696,7 +705,10 @@ Fancybox.bind('[data-fancybox]', {
 
       // console.log(userfiles);
 
-      if (!isValidated) return false;
+      if (!isValidated) {
+        form.find('[aria-invalid="true"]').first().trigger('focus');
+        return false;
+      }
       openInquiryEmail('正拓阀门网站询价', [
         ['姓名', form.find('#FeedbackFormAuthor').val()],
         ['电话', form.find('#FeedbackFormPhone').val()],

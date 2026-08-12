@@ -755,6 +755,7 @@
 
   --brand-dark-gray-primary: #6C6C6C;
   --brand-dark-gray-secondary: #ABABAB;
+  --brand-text-secondary: #596168;
 
   --brand-medium-gray-primary: #F4F4F4;
   --brand-medium-gray-secondary: #F2F2F4;
@@ -845,6 +846,21 @@ a {
   display: none;
   font-size: 0.875rem;
   color: var(--brand-red);
+}
+
+.zt-form-label {
+  color: var(--brand-text-secondary);
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin: 0 0 0.375rem 0.75rem;
+}
+
+.zt-form-note {
+  color: var(--brand-text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin: 0;
 }
 
 .form-field-wrapper.has-error .form-error-label {
@@ -2081,6 +2097,14 @@ background-position-x: center; */
 
 .footer-block-list a {
   color: #a8a8a8;
+  overflow-wrap: anywhere;
+}
+
+.footer-block-list a[href^="tel:"],
+.footer-block-list a[href^="mailto:"] {
+  align-items: center;
+  display: inline-flex;
+  min-height: 24px;
 }
 
 .footer-block-list a:hover {
@@ -2995,6 +3019,20 @@ transition: all .25s ease-in-out; */
   font-weight: 400;
   font-style: italic;
   letter-spacing: normal;
+}
+
+.section-banner-pagination .swiper-pagination-bullet {
+  background: radial-gradient(circle, var(--swiper-pagination-bullet-inactive-color, #000000) 0 4px, transparent 4.5px);
+  background-color: transparent;
+  height: 24px;
+  opacity: var(--swiper-pagination-bullet-inactive-opacity, .2);
+  width: 24px;
+}
+
+.section-banner-pagination .swiper-pagination-bullet-active {
+  background: radial-gradient(circle, var(--swiper-pagination-color, var(--swiper-theme-color)) 0 4px, transparent 4.5px);
+  background-color: transparent;
+  opacity: 1;
 }
 
 /* .marquee-box::after,

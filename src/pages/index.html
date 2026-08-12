@@ -1340,53 +1340,51 @@
                       <div class="row row-gap-3">
                         <div class="col-12 col-md-8">
                           <div>
-                            <form id="FeedbackForm" method="post" enctype="multipart/form-data">
+                            <form id="FeedbackForm">
                               <div class="row gx-2 row-gap-2">
                                 <div class="col-12 col-sm-6">
                                   <div class="form-field-wrapper">
-                                    <input type="text" id="FeedbackFormAuthor" class="form-control" placeholder="姓名 *" form-required />
-                                    <span class="form-error-label ps-2">输入内容无效</span>
+                                    <label class="zt-form-label" for="FeedbackFormAuthor">姓名（必填）</label>
+                                    <input type="text" id="FeedbackFormAuthor" class="form-control" placeholder="例如：张先生" autocomplete="name" aria-describedby="FeedbackFormAuthorError" form-required />
+                                    <span class="form-error-label ps-2" id="FeedbackFormAuthorError" role="alert">请填写姓名</span>
                                   </div>
                                 </div>
                                 <div class="col-12 col-sm-6">
                                   <div class="form-field-wrapper">
-                                    <input type="text" id="FeedbackFormPhone" class="form-control phone-mask" placeholder="电话 *" inputmode="tel" form-required />
-                                    <span class="form-error-label ps-2">输入内容无效</span>
+                                    <label class="zt-form-label" for="FeedbackFormPhone">电话（必填）</label>
+                                    <input type="tel" id="FeedbackFormPhone" class="form-control phone-mask" placeholder="例如：0577-86913387" autocomplete="tel" aria-describedby="FeedbackFormPhoneError" form-required />
+                                    <span class="form-error-label ps-2" id="FeedbackFormPhoneError" role="alert">请填写联系电话</span>
                                   </div>
                                 </div>
                                 <div class="col-12 col-sm-6">
                                   <div class="form-field-wrapper">
-                                    <input type="text" id="FeedbackFormEmail" class="form-control" placeholder="电子邮箱 *" inputmode="email" form-required />
-                                    <span class="form-error-label ps-2">输入内容无效</span>
+                                    <label class="zt-form-label" for="FeedbackFormEmail">电子邮箱（必填）</label>
+                                    <input type="email" id="FeedbackFormEmail" class="form-control" placeholder="例如：name@example.com" autocomplete="email" aria-describedby="FeedbackFormEmailError" form-required />
+                                    <span class="form-error-label ps-2" id="FeedbackFormEmailError" role="alert">请填写电子邮箱</span>
                                   </div>
                                 </div>
                                 <div class="col-12 col-sm-6">
                                   <div class="form-field-wrapper">
-                                    <input type="text" id="FeedbackFormCompany" class="form-control" placeholder="公司名称" />
+                                    <label class="zt-form-label" for="FeedbackFormCompany">公司名称（选填）</label>
+                                    <input type="text" id="FeedbackFormCompany" class="form-control" placeholder="例如：公司全称" autocomplete="organization" />
                                                                       </div>
                                 </div>
                                 <div class="col-12">
                                   <div class="form-field-wrapper">
-                                    <textarea class="form-control txta" id="FeedbackFormComment" placeholder="留言 *" form-required rows="1"></textarea>
-                                    <span class="form-error-label ps-2">输入内容无效</span>
-                                  </div>
-                                </div>
-
-                                <div class="col-12 col-sm-6">
-                                  <div class="form-field-wrapper">
-                                                                        <label for="FeedbackFormFile" class="form-control-file d-block">添加附件</label>
-                                    <input class="d-none" type="file" id="FeedbackFormFile" multiple />
-                                  </div>
-                                </div>
-
-                                <div class="col-12 col-sm-6">
-                                  <div class="form-field-wrapper">
-                                    <button type="submit" id="FeedbackFormSubmit" class="btn btn-brand btn-brand-red w-100">提交</button>
+                                    <label class="zt-form-label" for="FeedbackFormComment">需求说明（必填）</label>
+                                    <textarea class="form-control txta" id="FeedbackFormComment" placeholder="请简要说明介质、口径、压力等级与数量" aria-describedby="FeedbackFormCommentError" form-required rows="3"></textarea>
+                                    <span class="form-error-label ps-2" id="FeedbackFormCommentError" role="alert">请填写需求说明</span>
                                   </div>
                                 </div>
 
                                 <div class="col-12">
-                                  <div class="userfiles-wrapper"></div>
+                                  <p class="zt-form-note">提交后将打开您的邮件客户端；网站不直接接收表单或附件。请在邮件中添加图纸、清单或项目文件。</p>
+                                </div>
+
+                                <div class="col-12 col-sm-6 ms-sm-auto">
+                                  <div class="form-field-wrapper">
+                                    <button type="submit" id="FeedbackFormSubmit" class="btn btn-brand btn-brand-red w-100">提交</button>
+                                  </div>
                                 </div>
 
                               </div>
@@ -1563,47 +1561,45 @@
                 <div class="row align-items-center row-gap-3">
                   <div class="col-12">
                     <div class="form-field-wrapper">
-                      <input type="text" class="form-control" id="RequestModalAuthor" placeholder="姓名 *" form-required />
-                      <span class="form-error-label">输入内容无效</span>
+                      <label class="zt-form-label" for="RequestModalAuthor">姓名（必填）</label>
+                      <input type="text" class="form-control" id="RequestModalAuthor" placeholder="例如：张先生" autocomplete="name" aria-describedby="RequestModalAuthorError" form-required />
+                      <span class="form-error-label" id="RequestModalAuthorError" role="alert">请填写姓名</span>
                     </div>
                   </div>
                   <div class="col-12">
                     <div class="form-field-wrapper">
-                      <input type="text" class="form-control phone-mask" id="RequestModalPhone" placeholder="电话 *" inputmode="tel"  form-required />
-                      <span class="form-error-label">输入内容无效</span>
+                      <label class="zt-form-label" for="RequestModalPhone">电话（必填）</label>
+                      <input type="tel" class="form-control phone-mask" id="RequestModalPhone" placeholder="例如：0577-86913387" autocomplete="tel" aria-describedby="RequestModalPhoneError" form-required />
+                      <span class="form-error-label" id="RequestModalPhoneError" role="alert">请填写联系电话</span>
                     </div>
                   </div>
                   <div class="col-12">
                     <div class="form-field-wrapper">
-                      <input type="text" class="form-control" id="RequestModalEmail" placeholder="电子邮箱 *" inputmode="email" form-required />
-                      <span class="form-error-label">输入内容无效</span>
+                      <label class="zt-form-label" for="RequestModalEmail">电子邮箱（必填）</label>
+                      <input type="email" class="form-control" id="RequestModalEmail" placeholder="例如：name@example.com" autocomplete="email" aria-describedby="RequestModalEmailError" form-required />
+                      <span class="form-error-label" id="RequestModalEmailError" role="alert">请填写电子邮箱</span>
                     </div>
                   </div>
                   <div class="col-12">
                     <div class="form-field-wrapper">
-                      <input type="text" class="form-control" id="RequestModalCompany"  placeholder="公司名称" />
-                      <span class="form-error-label">输入内容无效</span>
+                      <label class="zt-form-label" for="RequestModalCompany">公司名称（选填）</label>
+                      <input type="text" class="form-control" id="RequestModalCompany" placeholder="例如：公司全称" autocomplete="organization" />
                     </div>
                   </div>
                                     <div class="col-12">
                     <div class="form-field-wrapper">
-                      <textarea class="form-control" id="RequestModalComment" placeholder="留言 *" rows="6" form-required></textarea>
-                      <span class="form-error-label">输入内容无效</span>
-                    </div>
-                  </div>
-                  <div class="col-12 col-md-6">
-                    <div class="form-field-wrapper">
-                                            <label for="RequestModalFile" class="form-control-file d-block">添加附件</label>
-                      <input class="d-none" type="file" id="RequestModalFile" multiple />
-                    </div>
-                  </div>
-                  <div class="col-12  col-md-6">
-                    <div class="form-field-wrapper">
-                      <button type="submit" id="RequestModalSubmit" class="btn btn-brand btn-brand-red w-100">提交</button>
+                      <label class="zt-form-label" for="RequestModalComment">需求说明（必填）</label>
+                      <textarea class="form-control" id="RequestModalComment" placeholder="请简要说明介质、口径、压力等级与数量" aria-describedby="RequestModalCommentError" rows="6" form-required></textarea>
+                      <span class="form-error-label" id="RequestModalCommentError" role="alert">请填写需求说明</span>
                     </div>
                   </div>
                   <div class="col-12">
-                    <div class="userfiles-wrapper-modal"></div>
+                    <p class="zt-form-note">提交后将打开您的邮件客户端；网站不直接接收表单或附件。请在邮件中添加图纸、清单或项目文件。</p>
+                  </div>
+                  <div class="col-12 col-md-6 ms-md-auto">
+                    <div class="form-field-wrapper">
+                      <button type="submit" id="RequestModalSubmit" class="btn btn-brand btn-brand-red w-100">提交</button>
+                    </div>
                   </div>
                   <div class="col-12 ">
                     <div class="d-flex flex-column row-gap-2">
