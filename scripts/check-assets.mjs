@@ -34,7 +34,7 @@ function walkFiles(directory) {
   return files;
 }
 
-const heroSequencePath = path.join('public', 'assets', 'upload', 'images', 'zt-hero-fixed-ball-valve-v2');
+const heroSequencePath = path.join('public', 'assets', 'upload', 'images', 'zt-hero-fixed-ball-valve-v3');
 const heroDir = path.join(root, heroSequencePath);
 const heroFrames = fs.readdirSync(heroDir).filter((name) => name.endsWith('.avif')).sort();
 if (heroFrames.length !== 240) {
@@ -47,7 +47,41 @@ for (let frame = 1; frame <= 240; frame += 1) {
   requireFile(path.join(heroSequencePath, expected));
 }
 
+const motionAuthorityFile = requireFile('public/assets/hero/roke-scroll-motion-authority-v1.json');
+const frameMapFile = requireFile('public/assets/hero/ztovalve-hero-frame-map-v1.json');
+const motionAuthority = JSON.parse(fs.readFileSync(motionAuthorityFile, 'utf8'));
+const frameMapAuthority = JSON.parse(fs.readFileSync(frameMapFile, 'utf8'));
+
+if (motionAuthority.schema !== 'roke-scroll-motion-authority/v1') {
+  fail('Invalid ROKE scroll-motion authority schema');
+}
+if (frameMapAuthority.schema !== 'hero-frame-map/v1' || frameMapAuthority.frameCount !== 240) {
+  fail('Invalid Hero frame-map authority schema');
+}
+if (!Array.isArray(frameMapAuthority.publicToSource) || frameMapAuthority.publicToSource.length !== 240) {
+  fail('Hero frame-map must contain 240 entries');
+}
+for (let frame = 0; frame < frameMapAuthority.publicToSource.length; frame += 1) {
+  const sourceFrame = frameMapAuthority.publicToSource[frame];
+  if (!Number.isInteger(sourceFrame) || sourceFrame < 0 || sourceFrame >= 240) {
+    fail(`Invalid Hero frame-map entry at F${frame}`);
+  }
+  if (frame > 0 && sourceFrame < frameMapAuthority.publicToSource[frame - 1]) {
+    fail(`Hero frame-map reverses direction at F${frame}`);
+  }
+}
+if (
+  frameMapAuthority.publicToSource[0] !== 0
+  || frameMapAuthority.publicToSource[228] !== 228
+  || frameMapAuthority.publicToSource[239] !== 239
+) {
+  fail('Hero frame-map endpoints do not match the approved F0/F228/F239 contract');
+}
+
 requireFile('public/assets/hero/fixed-ball-valve-mobile-fallback.png');
+requireFile('public/assets/hero/ztovalve-hero-roke-ball-valve-v1-poster.png');
+requireFile('public/assets/hero/ztovalve-hero-roke-ball-valve-v1-poster.avif');
+requireFile('public/assets/hero/ztovalve-hero-roke-ball-valve-v1-manifest.json');
 requireFile('public/assets/hero/ztovalve-hero-poster-desktop.png');
 requireFile('public/assets/hero/ztovalve-hero-poster-mobile-4x3.png');
 requireFile('public/assets/hero/ztovalve-hero-poster-desktop.avif');

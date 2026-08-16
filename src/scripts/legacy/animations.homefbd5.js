@@ -12,6 +12,32 @@ function clampHeroHeight(value, min, max) {
   return Math.min(Math.max(value, min), Math.max(min, max));
 }
 
+function loadHeroFrameMap(url, frameCount) {
+  return fetch(url, { cache: 'force-cache' })
+    .then((response) => {
+      if (!response.ok) throw new Error(`Hero frame map HTTP ${response.status}`);
+      return response.json();
+    })
+    .then((authority) => {
+      const frameMap = authority && authority.publicToSource;
+      if (authority.schema !== 'hero-frame-map/v1' || !Array.isArray(frameMap) || frameMap.length !== frameCount) {
+        throw new Error('Invalid Hero frame-map authority');
+      }
+      for (let frame = 0; frame < frameMap.length; frame += 1) {
+        if (!Number.isInteger(frameMap[frame]) || frameMap[frame] < 0 || frameMap[frame] >= frameCount) {
+          throw new Error(`Invalid Hero source frame at F${frame}`);
+        }
+        if (frame > 0 && frameMap[frame] < frameMap[frame - 1]) {
+          throw new Error(`Hero frame map reverses at F${frame}`);
+        }
+      }
+      if (frameMap[0] !== 0 || frameMap[228] !== 228 || frameMap[frameCount - 1] !== frameCount - 1) {
+        throw new Error('Hero frame-map endpoints do not match the approved contract');
+      }
+      return authority;
+    });
+}
+
 function measureHeroLayout() {
   var heroElements = document.querySelector('.hero-elements');
   var heroTitle = document.querySelector('.hero-title');
@@ -150,9 +176,10 @@ function initHomeAnimations() {
 
   const goal31HeroSequence = Object.freeze({
     frameCount: 240,
-    fps: 15,
-    durationSeconds: 16,
-    basePath: '/ztovalue/assets/upload/images/zt-hero-fixed-ball-valve-v2/',
+    fps: 20,
+    durationSeconds: 12,
+    basePath: '/ztovalue/assets/upload/images/zt-hero-fixed-ball-valve-v3/',
+    frameMapPath: '/ztovalue/assets/hero/ztovalve-hero-frame-map-v1.json',
   });
   let frameCount = goal31HeroSequence.frameCount;
   // let urls = new Array(frameCount).fill().map((o, i) => `/ztovalue/assets/upload/images/frames1/${(i+1).toString().padStart(4, '0')}.webp`);
@@ -168,25 +195,40 @@ function initHomeAnimations() {
   const heroFramesElement = document.querySelector('.hero-frames');
   const desktopHeroMotion = window.matchMedia('(min-width: 992px)').matches && !reducedMotion;
   if (heroSequenceCanvas && heroSequenceCanvas.dataset.staticSample !== 'true' && desktopHeroMotion) {
-    imageSequence({
-      urls, // Array of image URLs
-      canvas: "#image-sequence", // <canvas> object to draw images to
-      clear: true, // only necessary if your images contain transparency
-      onUpdate: (index) => {
-        heroFramesElement && heroFramesElement.classList.add('is-sequence-ready');
-        heroSequenceCanvas.dataset.sequenceFrame = String(index);
-      },
-      fps: goal31HeroSequence.fps,
-      scrollTrigger: {
-        trigger: '.hero-wrapper',
-        // snap: 1,
-        scrub: true, // important!
-        start: 0,   // start at the very top
-        end: 'bottom',
-        // end: "max", // entire page
-        // markers: true,
-      }
-    });
+    loadHeroFrameMap(goal31HeroSequence.frameMapPath, frameCount)
+      .then((authority) => {
+        heroSequenceCanvas.dataset.sequenceAuthority = authority.identity;
+        imageSequence({
+          urls, // Array of image URLs
+          frameMap: authority.publicToSource,
+          canvas: "#image-sequence", // <canvas> object to draw to
+          clear: true, // only necessary if your images contain transparency
+          onUpdate: (publicFrame, sourceFrame) => {
+            heroFramesElement && heroFramesElement.classList.add('is-sequence-ready');
+            heroSequenceCanvas.dataset.sequenceFrame = String(publicFrame);
+            heroSequenceCanvas.dataset.sequenceSourceFrame = String(sourceFrame);
+          },
+          onError: (index) => {
+            const failures = Number(heroSequenceCanvas.dataset.sequenceLoadErrors || 0) + 1;
+            heroSequenceCanvas.dataset.sequenceLoadErrors = String(failures);
+            if (index === 0) heroSequenceCanvas.dataset.sequenceError = 'first-frame-load-failed';
+          },
+          fps: goal31HeroSequence.fps,
+          scrollTrigger: {
+            trigger: '.hero-wrapper',
+            // snap: 1,
+            scrub: true, // important!
+            start: 0,   // start at the very top
+            end: 'bottom',
+            // end: "max", // entire page
+            // markers: true,
+          }
+        });
+      })
+      .catch((error) => {
+        heroSequenceCanvas.dataset.sequenceError = 'frame-map-authority-failed';
+        console.error(error);
+      });
   } else if (heroSequenceCanvas) {
     heroSequenceCanvas.dataset.sequenceDisabled = reducedMotion ? 'reduced-motion' : 'mobile';
     if (reducedMotion) {
@@ -250,37 +292,46 @@ function initHomeAnimations() {
         playhead = {frame: 0},
         canvas = gsap.utils.toArray(config.canvas)[0] || console.warn("canvas not defined"),
         ctx = canvas.getContext("2d"),
-        curFrame = -1,
-        targetFrame = 0,
+        frameMap = config.frameMap,
+        curPublicFrame = -1,
+        curSourceFrame = -1,
+        targetPublicFrame = 0,
+        targetSourceFrame = frameMap[0],
         drawRequest = 0,
         onUpdate = config.onUpdate,
+        onError = config.onError,
         images,
         loadedFrames,
-        nearestLoadedFrame = function(frame) {
-          if (loadedFrames[frame]) {
-            return frame;
-          }
-          for (let offset = 1; offset < loadedFrames.length; offset++) {
-            let previous = frame - offset;
-            let next = frame + offset;
-            if (previous >= 0 && loadedFrames[previous]) {
-              return previous;
-            }
-            if (next < loadedFrames.length && loadedFrames[next]) {
-              return next;
-            }
-          }
-          return -1;
+        drawFrame = function(publicFrame, sourceFrame) {
+          config.clear && ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(images[sourceFrame], 0, 0);
+          curPublicFrame = publicFrame;
+          curSourceFrame = sourceFrame;
+          onUpdate && onUpdate.call(this, publicFrame, sourceFrame, images[sourceFrame]);
         },
         updateImage = function() {
           drawRequest = 0;
-          targetFrame = Math.max(0, Math.min(images.length - 1, Math.round(playhead.frame)));
-          let frame = nearestLoadedFrame(targetFrame);
-          if (frame >= 0 && frame !== curFrame) { // only draw a fully loaded frame
-            config.clear && ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(images[frame], 0, 0);
-            curFrame = frame;
-            onUpdate && onUpdate.call(this, frame, images[frame]);
+          targetPublicFrame = Math.max(0, Math.min(images.length - 1, Math.round(playhead.frame)));
+          targetSourceFrame = frameMap[targetPublicFrame];
+
+          if (curSourceFrame < 0) {
+            if (loadedFrames[0]) {
+              drawFrame(0, 0);
+              if (targetSourceFrame !== 0 && loadedFrames[targetSourceFrame]) requestDraw();
+            }
+            return;
+          }
+
+          if (targetSourceFrame === curSourceFrame) {
+            if (targetPublicFrame !== curPublicFrame) {
+              curPublicFrame = targetPublicFrame;
+              onUpdate && onUpdate.call(this, targetPublicFrame, targetSourceFrame, images[targetSourceFrame]);
+            }
+            return;
+          }
+
+          if (loadedFrames[targetSourceFrame]) {
+            drawFrame(targetPublicFrame, targetSourceFrame);
           }
         },
         requestDraw = function() {
@@ -294,13 +345,15 @@ function initHomeAnimations() {
       img.decoding = "async";
       img.onload = function() {
         loadedFrames[i] = true;
-        if (i === 0 || i === targetFrame || curFrame < 0) {
-          requestDraw();
-        }
+        if (i === 0 || i === targetSourceFrame) requestDraw();
+      };
+      img.onerror = function() {
+        loadedFrames[i] = false;
+        onError && onError.call(this, i, url);
       };
       setTimeout(function () {
         img.src = url;
-      }, i === 0 ? 0 : 120);
+      }, i === 0 ? 0 : 700);
       return img;
     });
     return gsap.to(playhead, {

@@ -1,0 +1,40 @@
+{
+  "schema": "ztovalve-homepage-hero/v1",
+  "status": "integrated-candidate",
+  "identity": "roke-ball-valve-1080p-v1",
+  "sourceProduction": "spatial-animation-authority/productions/roke-ball-valve-1080p-v1",
+  "sequence": {
+    "path": "/ztovalue/assets/upload/images/zt-hero-fixed-ball-valve-v3/",
+    "pattern": "%04d.avif",
+    "frames": 240,
+    "width": 1920,
+    "height": 1080,
+    "fps": 20,
+    "durationSeconds": 12,
+    "alpha": true,
+    "totalBytes": 5621897,
+    "orderedFrameSha256Digest": "000045EC79591C26F90B5932EA68EB6C763AA48E04A6D4E1C0CF5EE511EAC8E3",
+    "firstFrameSha256": "1B453E11A9C3E898DD77A554E35B4AAB71A4B45B6999242294D15DFD23770C86",
+    "lastFrameSha256": "D44B19DFFD958A7C4370DE6AA9B61F716DB2F4A668831A71CA270B22A62052BD"
+  },
+  "poster": {
+    "frame": 240,
+    "avif": "/ztovalue/assets/hero/ztovalve-hero-roke-ball-valve-v1-poster.avif",
+    "png": "/ztovalue/assets/hero/ztovalve-hero-roke-ball-valve-v1-poster.png",
+    "avifSha256": "D44B19DFFD958A7C4370DE6AA9B61F716DB2F4A668831A71CA270B22A62052BD",
+    "pngSha256": "947D3B53CFBB2FC3E61770930F84E084FDD43C46FF9B6853D66C16526669C2A9"
+  },
+  "sourceEvidence": {
+    "deliveryManifestSha256": "4CEA21C5E03A4227DF9C11B9F467D1B5B3AD55EBBC25FCD1BCFB98158B5C461F",
+    "deliveryValidationSha256": "D645CEFE3EC37FDF0839B0E1DC85EFABC9F2D841477E5BF0777BEBB3DDF8AB8B",
+    "avifManifestSha256": "B35722E90C22BBBDBDB814ACA51999011CAB94D399535A29055CD4A31EA66783",
+    "browserDecodeSha256": "CD14A8FC946EFEC108ACD45FDFE0F9AAAC6B7DB33D08CE55B34FC84724236E72"
+  },
+  "runtime": {
+    "desktop": "canvas-scroll-scrub",
+    "mobile": "frame-240-poster-center-crop",
+    "reducedMotion": "frame-240-poster",
+    "frameMap": "/ztovalue/assets/hero/ztovalve-hero-frame-map-v1.json",
+    "motionAuthority": "/ztovalue/assets/hero/roke-scroll-motion-authority-v1.json"
+  }
+}
