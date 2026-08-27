@@ -243,6 +243,9 @@ Fancybox.bind('[data-fancybox]', {
     $('[data-bs-toggle="offcanvas"]').attr('aria-label', '打开菜单');
     $('.btn-close').attr('aria-label', '关闭');
     $('#Model360Modal').attr('aria-label', '360° 产品模型');
+    document.querySelector('#RequestModal')?.addEventListener('shown.bs.modal', function () {
+      this.querySelector('#RequestModalAuthor')?.focus();
+    });
     $('.homepage-banner-item-360-toggle')
       .attr({ role: 'button', tabindex: '0', 'aria-label': '查看 360° 产品模型' });
     $('.video-item-controls-play').each(function () {
